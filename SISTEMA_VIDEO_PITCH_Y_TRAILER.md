@@ -1,0 +1,67 @@
+# 🎬 SISTEMA DE TRÁILER, VIDEO PITCH Y MODELO DE NEGOCIO
+# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.18.1` + `feat/video-pitch`)
+
+> **Documento de Ingeniería Audiovisual, Automatización de Captura y Propuesta de Sostenibilidad**  
+> **Fuentes Verificadas:** [`Assets/Editor/AyniTrailerRunner.cs`](Assets/Editor/AyniTrailerRunner.cs) · [`Trailer/montaje/`](Trailer/montaje/edit.py) · Rama `origin/feat/video-pitch` (`6828933` y `65bd9e4`)
+
+---
+
+## 📌 1. ALCANCE Y ESTADO EN EL REPOSITORIO
+
+El proyecto **AYNI: El Retorno del Guardián** integra dos líneas complementarias de producción audiovisual automatizada desarrolladas para exhibición técnica y presentación en la **Feria de Proyectos 2026**:
+
+1. **Sistema de Tráiler de Ingeniería (en `main`):** Implementado en [`Assets/Editor/AyniTrailerRunner.cs`](Assets/Editor/AyniTrailerRunner.cs) y [`Trailer/montaje/`](Trailer/montaje/edit.py), genera tomas deterministas in-engine a `30 fps` en `1920×1080` y las ensambla mediante Python (`numpy`, `scipy`, `Pillow`, `opencv-python`, `pygments`, `ffmpeg`) en [`Trailer/Ayni_Trailer_Nivel1.mp4`](Trailer/Ayni_Trailer_Nivel1.mp4) con banda sonora andina sintetizada por código.
+2. **Sistema de Video Pitch con Audio In-Engine (en rama `origin/feat/video-pitch`):** Evolución construida en los commits `6828933` y `65bd9e4` (pendiente de fusión hacia `main`) que añade captura directa de audio desde Unity mediante `AudioRenderer`, seis tomas coreografiadas específicas para feria y el ensamblador automático `Herramientas/Video/placas_pitch.py` + `Herramientas/Video/montar_pitch.py` (`MP4 1080p` con placas temáticas, modelo de negocio y código QR hacia Unity Play).
+
+---
+
+## 🎥 2. CAPTURA DETERMINISTA IN-ENGINE (`AyniTrailerRunner.cs`)
+
+### 2.1. API de Control y Flujo de Grabación en `main`
+La clase estática [`AyniTrailer`](Assets/Editor/AyniTrailerRunner.cs#L30) y su controlador `AyniTrailerRunner` operan directamente sobre la vista de juego (*Game View*) incluyendo el HUD y los efectos de pantalla (`AyniScreenFX`), escribiendo archivos MP4 en la carpeta `Trailer/tomas/` (excluida de `Assets/`):
+
+| Comando / Método | Fase de Uso | Función Técnica |
+| :--- | :--- | :--- |
+| `Ayni.Editor.AyniTrailer.GameViewHD` | Antes de Play | Redimensiona la vista de juego a `1920×1080` preservando la resolución previa en `EditorPrefs`. |
+| `Ayni.Editor.AyniTrailer.Arm <toma>` | Antes de Play | Registra la toma en `EditorPrefs` para iniciar la captura automáticamente al entrar en Play Mode (usado en el prólogo). |
+| `Ayni.Editor.AyniTrailer.Shot <toma>` | En Play | Ejecuta la corrutina de dirección autónoma (posicionamiento de Yari, cámara y simulación mediante `AyniInput`). |
+| `Ayni.Editor.AyniTrailer.GameViewRestore` | Al finalizar | Restaura las dimensiones previas de la vista de juego. |
+
+Para eliminar caídas de fotogramas durante combates complejos, `AyniTrailerRunner` fija `Time.captureFramerate = 30`, lee el framebuffer con `ScreenCapture.CaptureScreenshotIntoRenderTexture`, ajusta coordenadas de píxel en plataformas con origen invertido y codifica mediante `UnityEditor.Media.MediaEncoder` en H.264 con tasa de bits alta. En `main`, el conmutador `RunShot` soporta `14` tomas base: `prueba`, `prologo`, `salto`, `salto_lado`, `aldea`, `casa`, `casa_dentro`, `combate1`–`combate4`, `jefe`, `renacer` y `renacer_pie`.
+
+### 2.2. Captura de Audio con `AudioRenderer` y Tomas de Feria (`feat/video-pitch`, commit `6828933`)
+El commit `6828933` extiende `AyniTrailerRunner.cs` en `331` líneas para grabar simultáneamente la música de [`AyniLevelMusic.cs`](Assets/Scripts/Story/AyniLevelMusic.cs) y los efectos de [`AyniAudio.cs`](Assets/Scripts/Core/AyniAudio.cs) sincronizados cuadro a cuadro:
+
+1. **Inicialización de pista de audio:** Crea `AudioTrackAttributes` con la frecuencia de `AudioSettings.outputSampleRate` y `1` o `2` canales según `AudioSettings.speakerMode`. Guarda y desactiva temporalmente `EditorUtility.audioMasterMute = false` (necesario porque el puente de pruebas silencia el editor, lo que produciría muestras en cero) y ejecuta `AudioRenderer.Stop()` antes de `AudioRenderer.Start()` para recuperarse limpiamente si una toma previa se interrumpió por recompilación.
+2. **Sincronización por fotograma:** En cada paso de `30 fps`, solicita `AudioRenderer.GetSampleCountForCaptureFrame()`, extrae los flotantes intercalados en un `NativeArray<float>` temporal con `AudioRenderer.Render(samples)` y los entrega a `encoder.AddSamples(samples)` antes de liberar el buffer nativo.
+3. **Preparación automática del Video Pitch (`PreparePitch`, `GodLoop` y `FightFast`):** Cancela la espera inicial de `AyniTutorial`, cierra el tutorial si bloquea `timeScale = 0`, mantiene a Yari invulnerable mediante `God(true)` y dirige combates acelerados mediante `FightFast` dejando al HUD inca mostrar la acción limpia.
+4. **Seis nuevas tomas especializadas para exposición (`v0.10.0`–`v0.18.1`):**
+   - `pitch_camino`: parkour automático sobre obstáculos bajos y entorno vivo con llamas.
+   - `pitch_kancha`: presentación de rivales en rutina ambiental, combate por turnos de dos atacantes y llegada de oleada de refuerzos con enemigo furioso (*Segundo Aliento*).
+   - `pitch_patrulla`: emboscada de patrullas itinerantes entre kanchas (`AyniRoadPatrols`).
+   - `pitch_pumas`: reacción de la manada territorial protectora sin muerte letal del puma (**ODS 15**).
+   - `pitch_illa`: derrota controlada y cuenta ceremonial de años por la Illa.
+   - `pitch_jefe`: secuencia íntegra en el puente con espera/rugido de Amaru, presentación, transición de segunda fase con llamada de cazadores, **Juicio Ayni**, perdón y renacimiento del bosque.
+
+---
+
+## 🧩 3. PIPELINE OFFLINE DE MONTAJE DEL TRÁILER (`Trailer/montaje/`)
+
+Para el montaje de [`Trailer/Ayni_Trailer_Nivel1.mp4`](Trailer/Ayni_Trailer_Nivel1.mp4), los cuatro módulos Python presentes en `Trailer/montaje/` operan fotograma a fotograma sin edición manual:
+
+| Script | Responsabilidad Técnica | Especificación Verificada |
+| :--- | :--- | :--- |
+| [`edit.py`](Trailer/montaje/edit.py) | Secuenciación del guion (`SHOTS`) y paneles de código | Compone transiciones (`dissolve`, `dip`), barras cinematográficas, *lower thirds* y 6 tarjetas `CodePanel` con código real de `YariCombatController`, `AyniVillageBuilder`, `AyniEncounterSite`, `StructureSystem`, `AyniPurificationManager` y `AyniReforestationRevival`. |
+| [`gfx.py`](Trailer/montaje/gfx.py) | Motor de capas gráficas RGBA (`1920×1080`) | Dibuja la *chakana* escalonada, sombreados gaussianos, tipografías `Lora` / `Inter` / `DejaVuSansMono` y coloreado sintáctico C# mediante `Pygments`. |
+| [`synth.py`](Trailer/montaje/synth.py) | Sintetizador físico-espectral andino (`44100 Hz`) | Genera por código ondas de **quena** (vibrato retrasado y ruido de soplo filtrado), **zampoña / siku** (armónicos impares aireados), **charango y guitarra** (algoritmo de cuerda pulsada *Karplus-Strong*), **bombo**, **aro**, **chajchas** y envolventes ADSR. |
+| [`music.py`](Trailer/montaje/music.py) | Composición rítmica y armónica (`67.8 s` a `100 BPM`) | Estructura progresiva sobre la secuencia armónica `Am – C – G – F – Em` alineada con los cortes de `edit.py` (introducción nocturna de quena, groove de charango/bombo en kanchas y clímax de zampoña en el duelo y reforestación). |
+
+---
+
+## 🖥️ 4. ENSAMBLADO DEL VIDEO PITCH DE FERIA (`Herramientas/Video/` en `feat/video-pitch`)
+
+En la rama `origin/feat/video-pitch` (`commit 65bd9e4`), los scripts `Herramientas/Video/placas_pitch.py` y `Herramientas/Video/montar_pitch.py` automatizan el montaje completo del video expositivo de feria en `1080p` (`h264`, `crf 18`, `30 fps`, audio `AAC 192 kbps` a `48 kHz`):
+
+1. **Diseño visual unificado con `AyniInkaUI` (`placas_pitch.py`):** Emplea exactamente la paleta pétrea y áurea del juego en escena (`STONE = (21, 17, 14)`, `STONE2 = (34, 27, 22)`, `GOLD = (219, 168, 77)`, `BONE = (236, 226, 205)`, `JADE = (110, 190, 150)`, `GRANA = (190, 52, 40)`), franjas superiores e inferiores de *tocapu* geométrico y una *chakana* calada en el tercio derecho.
+2. **Subtítulos transparentes (*Lower Thirds*):** Genera `11` bandas RGBA sobrepuestas mediante filtro `overlay` y fundidos alfa de `0.35 s` con filete dorado izquierdo, destacando las mecánicas durante los clips de gameplay sin pausar el ritmo de exposición.
+3. **Orquestación en `ffmpeg` (`montar_pitch.py`):** Procesa cada placa en un segmento independiente (`fade in/out` de `0.4 s` y cursor continuo sobre la pista musical `musica.mp3` a volumen `0.55`), intercala los recortes de captura de Unity con sus pistas originales o pista silenciosa `anullsrc` cuando corresponde, y concatena todo con marcador `+faststart` optimizado para reproducción web y proyector.
