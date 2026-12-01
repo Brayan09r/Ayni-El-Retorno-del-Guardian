@@ -112,5 +112,25 @@ La maduración del Nivel 1 entre `v0.11.0` y `v0.18.1` demostró que el combate 
 | **Atmósfera, Música y Voces** | Gradación ocre/humo mineral en `World/Atmosfera/`, `3` pistas rítmicas (mina/combate/Túpac) y guion en `voces_guion.txt` (~90 voces Piper estimadas). | Gradación cálida seca ➔ azul turquesa cristalino al restaurar el agua (**ODS 6**), percusión líquida y guion Piper dedicado. | Gradación púrpura/áurea en patios solares ➔ lluvia limpia dorada (**ODS 12**) y sincronización musical sin mezcla de tempos. | Tormenta eléctrica andina ➔ amanecer *Sumak Kawsay* sobre los Andes nevados (**ODS 16**) con réplica dialogada completa. |
 
 ---
+
+## 🛠️ 7. PROTOCOLO DE CIERRE DEL NIVEL 1 Y CHECKLIST DE PRODUCCIÓN POR NIVEL
+
+### 7.1. Criterios Técnicos para Cerrar los Pendientes Abiertos del Nivel 1 ([`MISIONES_Y_RECOMPENSAS_NIVEL_1.md` §11](MISIONES_Y_RECOMPENSAS_NIVEL_1.md#L222-L229))
+1. **Balance de la casa en llamas (`AyniWeaversFire`):** Mantener el cronómetro de `55 s` (`timeLimit = 55f`, `holdSeconds = 1.6f`), pero sustituir la penalización que reduce a la mitad el avance de `V` / `LT` por una pausa limpia durante el *stagger*, evitando bloqueos artificiales ante la llegada de refuerzos Saqueadores.
+2. **Compuerta narrativa del puente colgante (`AyniBossIntro`):** Definir mediante interruptor serializado en `AyniLevelObjectives` si el acceso al duelo final contra Amaru requiere haber despejado las 4 *kanchas* (`K1`–`K4`) o si se conserva el acceso directo para *speedruns* y pruebas rápidas.
+3. **Presencia física de Sayri en el impacto inicial del prólogo (`AyniPrologue`):** Encuadrar temporalmente la instancia riggeada `GeneralSayri_Rigged.fbx` en el instante previo a la caída del puente para reforzar la continuidad visual sin afectar el arco lento posterior sobre el medallón Illa.
+
+### 7.2. Lista de Verificación Estándar para Instanciar un Nuevo Nivel (`v0.19.0+`)
+Todo nuevo *suyu* construido en Unity 6 sobre la arquitectura vigente sigue esta secuencia reproducible de 8 pasos:
+1. **Terreno y Sombreado Triplanar:** Elevar `Terrain` a `y = -40` para excavación de quebradas/socavones, asignar `AyniTerrenoAndino.shader` con losas calibradas a `0.60 m` y definir pasillo lateral en [`AyniLevelBounds`](Assets/Scripts/World/AyniLevelBounds.cs).
+2. **Conjuntos y Obstáculos:** Colocar las 4 `Kanchas` con `AyniVillageBuilder`, calibrar los `8` obstáculos variados (`0.3–1.3 m` salto automático/manual, `1.3–2.4 m` trepa) e incrustar muros con `AyniMuroInca.shader`.
+3. **Iluminación, Ambiente y Atmósfera:** Poblar fogones/antorchas con [`AyniFireLight`](Assets/Scripts/World/AyniFireLight.cs), rayos volumétricos (`AyniRayosSol.shader`) y perfiles climáticos en `AyniDynamicLighting` sincronizados con `World/Atmosfera/`.
+4. **Enemigos y Jefe Multifase:** Configurar prefabs PBR Humanoid con los `11` clips variados de ataque, turnos grupales (`0.70–1.15 s`), jefe en 2 fases (`AyniBossPhaseDirector`) y su guion de réplicas (`AyniBossBarks`).
+5. **Fauna Nativa y Misiones *Ayni*:** Poblar fauna sin colisionadores adaptada al bioma (o mallas 3D animadas) e inyectar desde `SifuCombatHUD` los scripts de evento, apacheta, ofrendas y quipus narrativos.
+6. **Audio, Música y Voces Piper:** Importar `3` pistas *streaming* en `AyniMusicImport`, añadir líneas al archivo `Herramientas/Audio/voces_guion.txt` y regenerar `.ogg` en `Assets/Resources/AyniVoces/` con `generar_voces.py` manteniendo la clave FNV-1a sin corchetes.
+7. **Sondas QA Automatizadas:** Verificar movimiento sin patinaje (`AyniLocomotionProbe`), misiones (`AyniObjectivesProbe`), envejecimiento 3D (`TestAgingSwap`) y fauna (`AyniFaunaProbe`).
+8. **Empaquetado WebGL y Tráiler:** Validar memoria comprimida con [`AyniWebBuild`](Assets/Editor/AyniWebBuild.cs) y registrar tomas representativas mediante `AyniTrailerRunner` (incluyendo captura sonora por `AudioRenderer`).
+
+---
 *Documento de Diseño de Niveles y Expansión — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
 
