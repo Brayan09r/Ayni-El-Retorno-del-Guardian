@@ -1,18 +1,18 @@
 # 🗺️ DISEÑO DE NIVELES 2 AL 5 Y EXPANSIÓN DEL MUNDO
-# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.8.0`)
+# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.18.1`)
 
 > **Documento de Diseño de Niveles (Level Design), Jefes Multifase y Progresión Ecológica**  
-> **Referencia Base:** [`GDD_AYNI.md`](GDD_AYNI.md) · [`ALDEA_INCA.md`](ALDEA_INCA.md) · [`NIVEL_1_PROLOGO_Y_JUGABILIDAD.md`](NIVEL_1_PROLOGO_Y_JUGABILIDAD.md)
+> **Referencia Base:** [`GDD_AYNI.md`](GDD_AYNI.md) · [`ALDEA_INCA.md`](ALDEA_INCA.md) · [`MISIONES_Y_RECOMPENSAS_NIVEL_1.md`](MISIONES_Y_RECOMPENSAS_NIVEL_1.md) · [`NIVEL_1_PROLOGO_Y_JUGABILIDAD.md`](NIVEL_1_PROLOGO_Y_JUGABILIDAD.md)
 
 ---
 
 ## 📌 1. ARQUITECTURA DE PROGRESIÓN DEL JUEGO COMPLETO
 
-Tras la implementación completa de la **Misión 0 (Prólogo en el puente colgante con el General Sayri, su guardia y el incendio)** y la **Misión 1 (Valle de las Sombras — Amaru el Cazador)**, el diseño de los **Niveles 2 al 5** mantiene el estándar arquitectónico modular ya probado en código ([`AyniEncounterSite`](Assets/Scripts/World/AyniEncounterSite.cs), [`YariTraversal`](Assets/Scripts/Player/YariTraversal.cs) para obstáculos de parkour, [`EnemyController`](Assets/Scripts/Enemy/EnemyController.cs) con `bossPhaseHealth` en dos fases, [`AyniBossPhaseDirector`](Assets/Scripts/Story/AyniBossPhaseDirector.cs), [`AyniDynamicLighting`](Assets/Scripts/World/AyniDynamicLighting.cs) y [`AyniJudgment`](Assets/Scripts/Story/AyniJudgment.cs)).
+Tras la consolidación completa de la **Misión 0 (Prólogo nocturno en el puente colgante con el General Sayri, Guardia de Bronce e incendio)** y la **Misión 1 (Valle de las Sombras — Amaru el Cazador, misiones Ayni de kancha y camino, fauna viva y selva quemada)**, el diseño de los **Niveles 2 al 5** reutiliza la arquitectura modular validada en producción: [`AyniEncounterSite`](Assets/Scripts/World/AyniEncounterSite.cs) con rutinas ambientales (`AyniRivalAmbient`), patrullas en ruta (`AyniRoadPatrols`), capitanes con mini juicio (`AyniTamboCaptain`), ofrendas y reliquias narrativas (`AyniOfferings`, `AyniAmaruQuipus`), [`YariTraversal`](Assets/Scripts/Player/YariTraversal.cs), [`EnemyController`](Assets/Scripts/Enemy/EnemyController.cs) con turnos grupales y `bossPhaseHealth` en dos fases, [`AyniBossPhaseDirector`](Assets/Scripts/Story/AyniBossPhaseDirector.cs), [`AyniDynamicLighting`](Assets/Scripts/World/AyniDynamicLighting.cs) junto a `World/Atmosfera/` y [`AyniJudgment`](Assets/Scripts/Story/AyniJudgment.cs).
 
 ### Secuencia de Misiones a lo largo del Tawantinsuyu
-1. **Misión 0 (Prólogo):** *Puente Colgante en Llamas* — Emboscada del **General Sayri** y su guardia durante la Noche de las Cenizas, caída al abismo y pacto visual con el Talismán Illa.
-2. **Misión 1 (Antisuyo):** *Valle de las Sombras* — Travesía por las 4 kanchas de la aldea inca, encuentro con fauna andina (llamas y pumas) y duelo contra **Amaru el Cazador** (**ODS 15**).
+1. **Misión 0 (Prólogo):** *Puente Colgante en Llamas* — Emboscada nocturna del **General Sayri** (`GeneralSayri_Rigged.fbx`) y su guardia, caída al abismo y pacto visual con el Talismán Illa.
+2. **Misión 1 (Antisuyo):** *Valle de las Sombras* — Travesía por las 4 kanchas con misiones de reciprocidad (quipu, llamas, tejedoras, Capitán del Tambo, apacheta, jaulas de fauna), ofrendas, quipus de **Killa**, fauna andina (`FAUNA_ANDINA.md`) y duelo contra **Amaru el Cazador** (**ODS 15**, jugable completo en `v0.18.1`).
 3. **Misión 2 (Qullasuyu):** *Canteras de Piedra y Bronce* — Ascenso por las minas megalíticas contra **Túpac el Capataz de Bronce** (**ODS 8 y ODS 12**).
 4. **Misión 3 (Kuntisuyu):** *Terrazas y Acueductos Sagrados* — Escalinatas y canales secos contra **Apo Rumi el Acaparador** (**ODS 6**).
 5. **Misión 4 (Chinchaysuyu):** *Palacio Alquímico del Sol Corrupto* — Recinto imperial contra **Mama Churi la Alquimista** (**ODS 12**).
@@ -98,4 +98,4 @@ Tras la implementación completa de la **Misión 0 (Prólogo en el puente colgan
   - **Camino de la Venganza (Final Kármico):** Yari ejecuta a Sayri, pero el Talismán Illa se resquebraja consumido por la ira, dejando a Yari solitario en una cumbre cubierta de ceniza perpetua.
 
 ---
-*Documento de Diseño de Niveles y Expansión — Proyecto Ayni: El Retorno del Guardián (`v0.8.0`).*
+*Documento de Diseño de Niveles y Expansión — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
