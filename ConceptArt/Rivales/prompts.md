@@ -1,4 +1,15 @@
-# Prompts de Concept Art - Rivales Nivel 1
+# Prompts de Concept Art - Rivales Nivel 1 (`v0.18.1`)
+
+> **Estado de Producción 3D en `main` (`v0.18.1`):** Todos los arquetipos del Nivel 1 completaron el pipeline **Láminas A-pose ➔ Tripo3D PBR ➔ Mixamo Humanoid ➔ Prefab Unity** (`Rastreador_Rigged.fbx`, `Saqueador_Rigged.fbx`, `Guardia_Rigged.fbx`, `CazadorElite_Rigged.fbx`), cuentan con controladores dedicados dotados de **11 animaciones de ataque variadas** (`Light_Punch_1_L`..`4_R`, `Heavy_Overhand`, `Heavy_Elbow`, `Heavy_Uppercut`, `Heavy_Headbutt`, `Heavy_FrontKick`, `RumiMaki_HeavyKick`, `Shove_Push`), rutinas ambientales (`AyniRivalAmbient`), patrullas de camino (`AyniRoadPatrols`) y estado **Segundo Aliento (*FURIOSO*)**. En la carpeta figura además `rival_3_guardia_frente.png`/`espalda.png` como copia de referencia junto a `rival_3_guardia_tambo_*`.
+
+| Arquetipo | Kancha | Malla 3D y Prefab Activos | Rol Especial en `v0.18.1` |
+| :--- | :---: | :--- | :--- |
+| **1. Rastreador** | `K1` · Puesto de Chasquis | `Rastreador_Rigged.fbx` · `Rival_1_Rastreador.prefab` | Patrullero base y mensajero fugitivo en [`AyniQuipuChase`](../../Assets/Scripts/World/AyniQuipuChase.cs) con quipu visible. |
+| **2. Saqueador** | `K2` · Kancha de los Tejedores | `Saqueador_Rigged.fbx` · `Rival_2_Saqueador.prefab` | Saqueadores y refuerzos que atrancan la casa en llamas (`AyniWeaversFire`, cuenta atrás `55 s`). |
+| **3. Guardia (y Capitán del Tambo)** | `K3` · Tambo del Camino | `Guardia_Rigged.fbx` · `Rival_3_Guardia.prefab` | Escoltas de patrulla (`AyniRoadPatrols`) y plantilla visual base del **Capitán del Tambo** (`AyniTamboCaptain`: penacho rojo y disco de oro generados por código, `240 HP`, `150` postura, `+15%` daño y mini Juicio Ayni). |
+| **4. Cazador de Élite** | `K4` · Portada del Cazador | `CazadorElite_Rigged.fbx` · `Rival_4_CazadorElite.prefab` | Custodios de las jaulas de fauna (`AyniCaptiveCages`, `-1` si perdonas al Capitán) y refuerzos de Amaru en Fase 2. |
+
+---
 
 ## 1. RASTREADOR (K1 · Puesto de Chasquis)
 - **Silueta**: Delgada y ágil (tipo chasqui).
