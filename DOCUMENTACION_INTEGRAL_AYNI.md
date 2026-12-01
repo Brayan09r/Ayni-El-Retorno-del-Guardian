@@ -25,6 +25,7 @@
 > - 🏔️ [Narrativa, Glosario Quechua y Enfoque ODS (`NARRATIVA_Y_CULTURA_ANDINA.md`)](NARRATIVA_Y_CULTURA_ANDINA.md)
 > - 🦅 [Fauna Andina del Antisuyo (`FAUNA_ANDINA.md`)](FAUNA_ANDINA.md) · 🔥 [Iluminación y Atmósfera (`ILUMINACION_ANDINA.md`)](ILUMINACION_ANDINA.md)
 > - 🗺️ [Diseño de Niveles 2 al 5 (`DISENO_NIVELES_2_AL_5.md`)](DISENO_NIVELES_2_AL_5.md) · 📦 [Catálogo de Recursos y Licencias (`CATALOGO_RECURSOS_Y_LICENCIAS.md`)](CATALOGO_RECURSOS_Y_LICENCIAS.md)
+> - 🎬 [Tráiler, Video Pitch y Modelo de Negocio (`SISTEMA_VIDEO_PITCH_Y_TRAILER.md`)](SISTEMA_VIDEO_PITCH_Y_TRAILER.md) · 🔍 [Auditoría de Commits (`AUDITORIA_CONTRIBUCIONES_Y_COMMITS.md`)](AUDITORIA_CONTRIBUCIONES_Y_COMMITS.md)
 
 ---
 
@@ -176,14 +177,18 @@ El escenario combina **24 antorchas en braseros**, **5 fogones exteriores**, `Ay
 | **Desplazamiento Lateral (*Lock-On*)** | `3.01 m/s` / `2.37 m/s` | `1.30×` | `2.69 m/s` / `2.76 m/s` | **3% – 5%** (Óptimo) |
 | **Retroceso con Rival Fijado** | `1.67 m/s` (Ciclo 0.80 s) | `1.30×` | `2.33 m/s` | **10%** (Aceptable) |
 
-### 6.2. Matriz Resumen de QA (`28` Casos Totales en [`PLAN_DE_PRUEBAS_QA.md`](PLAN_DE_PRUEBAS_QA.md))
+### 6.2. Matriz Resumen de QA (`29` Casos Totales en [`PLAN_DE_PRUEBAS_QA.md`](PLAN_DE_PRUEBAS_QA.md))
 | Bloque / Cobertura | Módulos Verificados | Resultado Resumido (`v0.18.1`) | Estado |
 | :--- | :--- | :--- | :---: |
 | **`TC-01` – `TC-12` (Combate, Parkour y Clímax)** | `AyniPrologueCast`, `AyniInput`, `YariTraversal`, `YariCombatController`, `FootIK`, `AmaruHunter`, `AyniJudgment`, `AyniReforestation` | Prólogo con Sayri 3D, cancelaciones tras impacto, *Parry* (`0.22 s`), ráfagas de 4 dardos, reverdecimiento de selva quemada (**ODS 15**) y rendición de rivales. | **PASS** |
 | **`TC-13` – `TC-18` (Audio, HUD, WebGL y Fauna Base)** | `AyniAudio`, `AyniPauseMenu`, `AyniWebBuild`, `AyniRumble`, `PumaTerritory`, `AyniStaticLlamaSwap` | 45 SFX sin nulos, WebGL comprimido, háptica Xbox, sustitución de llamas estáticas por animadas y defensa en manada de los 8 pumas. | **PASS** |
 | **`TC-19` – `TC-20` (Menú Principal y Opciones)** | `MenuController`, `MainMenuPanels`, `MenuButtonFeedback` | Transición a `SampleScene`, persistencia de audio/resolución/pantalla completa, restablecer y créditos animados. | **PASS** |
 | **`TC-21` – `TC-23` (UI Inca, Yari Maduro, Turnos y Cámara)** | `AyniInkaUI`, `AyniDeathAging`, `AyniAgingSystem`, `AyniBossIntro`, `ThirdPersonSifuCamera` | Medallón animado, cambio automático a `Yari_Aged_Rigged` (`>35` años), turnos de IA (`0.70–1.15 s`), giro fluido en carrera y cámara bajo techo. | **PASS** |
-| **`TC-24` – `TC-28` (Fauna 3D, Misiones, Música, Voz y Atmósfera)** | `FAUNA_ANDINA.md`, `AyniLevelBounds`, `AyniTamboCaptain`, `AyniApacheta`, `AyniCaptiveCages`, `AyniAmaruQuipus`, `AyniOfferings`, `AyniLevelMusic`, `AyniVoice`, `Atmosfera/` | 39 animales sin patinaje, música Suno sincronizada, 96 voces Piper, atmósfera reactiva y misiones del camino *(con ajuste manual abierto para el cronómetro de `55 s` en Tejedoras)*. | **PASS** / **En Revisión (`K2`)** |
+| **`TC-24` – `TC-28` (Fauna 3D, Misiones, Música, Voz y Atmósfera)** | `FAUNA_ANDINA.md`, `AyniLevelBounds`, `AyniTamboCaptain`, `AyniApacheta`, `AyniCaptiveCages`, `AyniAmaruQuipus`, `AyniOfferings`, `AyniLevelMusic`, `AyniVoice`, `Atmosfera/` | 39 animales sin patinaje, música Suno sincronizada, 96 voces Piper, atmósfera reactiva y misiones del camino *(con ajuste manual abierto `BAL-01` para el cronómetro de `55 s` en Tejedoras)*. | **PASS** / **En Revisión (`K2`)** |
+| **`TC-29` (Tráiler, `AudioRenderer` y Video Pitch)** | [`AyniTrailerRunner`](Assets/Editor/AyniTrailerRunner.cs), `Trailer/montaje/`, `Herramientas/Video/` (`origin/feat/video-pitch`) | Captura determinista `1080p` a `30 fps`, activación de `AudioRenderer` (`6828933`), `6` tomas de feria y ensamblador Python + `ffmpeg` con placas **ODS 15** y modelo de negocio (`65bd9e4`). | **Verificado en `feat/video-pitch`** |
+
+### 6.3. Auditoría de Commits, Video Pitch y Continuidad (`v0.19.0+`)
+La auditoría histórica documentada en [`AUDITORIA_CONTRIBUCIONES_Y_COMMITS.md`](AUDITORIA_CONTRIBUCIONES_Y_COMMITS.md) traza **`288` commits previos en `main` + `2` en `origin/feat/video-pitch`** entre los seis perfiles de autoría (`Brayan09r`, `RagnarLoth21` / `BennJulius`, `JuniorEspiritu`, `Jhosue2330` y `Antonnyy`). Por su parte, [`SISTEMA_VIDEO_PITCH_Y_TRAILER.md`](SISTEMA_VIDEO_PITCH_Y_TRAILER.md) formaliza el modelo comercial y educativo proyectado por el equipo (lanzamiento en **Steam** / **itch.io** a `USD 7.99` / aprox. `S/ 30`, demo gratuita WebGL en Unity Play y licencia para colegios alineada con el **ODS 15**). Finalmente, los pendientes `BAL-01`, `PRO-01`, `ART-01` y `GIT-01` quedan estructurados en [`DISENO_NIVELES_2_AL_5.md`](DISENO_NIVELES_2_AL_5.md) junto con la extensión de la reciprocidad *Ayni* hacia *Qullasuyu, Kuntisuyu, Chinchaysuyu* e *Intihuatana*.
 
 ---
 
@@ -192,7 +197,7 @@ El escenario combina **24 antorchas en braseros**, **5 fogones exteriores**, `Ay
 1. **Arquitectura Escalable y Libre de Conflictos (`83` Scripts Runtime / `41` Editor):** La evolución de **AYNI: El Retorno del Guardián (`v0.18.1`)** desde el prototipo `v0.3.0` hasta una vertical slice completa del Nivel 1 confirma la solidez del patrón *Runtime Bootstrap* desde `SifuCombatHUD` y `AyniAtmosphereRuntime`, permitiendo sumar menú completo, envejecimiento visual 3D, diez subsistemas de misiones, música, voces y clima sin romper el trabajo paralelo sobre `SampleScene.unity`.
 2. **Respuesta Táctica, Combate Justo y Locomoción Calibrada:** La combinación de `AyniAnimationForge` (`11` clips `SinIK` sobre `45` clips FBX), rotación fluida en curvas, auto-salto corriendo, resolución instantánea de cámara bajo techo, turnos grupales (`0.70–1.15 s`) y pausa tras aturdimiento (`+0.42 s`) consolida un sistema de combate exigente, legible y justo.
 3. **Reciprocidad Cultural Realizada en Jugabilidad y Sostenibilidad (ODS 15):** Más allá de la elección binaria al final del duelo, las mecánicas del camino (llamas del chasqui, tejedoras, Capitán del Tambo, apacheta, jaulas de fauna, quipus de Killa y ofrendas) materializan el principio andino del **Ayni** en consecuencias concretas contra **Amaru**, respaldadas por fauna propia, **96 voces sintetizadas** y regeneración de la selva quemada del Antisuyo.
-4. **Trazabilidad Técnica, Audio Propio y Auditoría Documental:** El uso de 6 shaders HLSL a medida, 45 efectos + 11 gritos sintéticos en Python, 39 animales low-poly propios, fuentes `SIL OFL 1.1` y el registro explícito de activos de terceros en [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) dejan documentados con precisión los requisitos previos a una eventual publicación comercial.
+4. **Trazabilidad Técnica, Audio Propio y Hoja de Ruta Documentada:** El uso de 6 shaders HLSL a medida, 45 efectos + 11 gritos sintéticos en Python, 39 animales low-poly propios, fuentes `SIL OFL 1.1`, la auditoría del historial completo de commits y el registro explícito en [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) dejan definidos tanto los requisitos previos a una distribución comercial como la ruta técnica hacia los Niveles 2 al 5.
 
 ---
-*Documentación Integral del Proyecto — Ayni: El Retorno del Guardián (`v0.18.1`).*
+*Documentación Integral del Proyecto — Ayni: El Retorno del Guardián (`v0.18.1` + `feat/video-pitch`).*
