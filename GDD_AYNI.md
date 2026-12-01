@@ -9,13 +9,13 @@
 
 | Parámetro | Detalle |
 | :--- | :--- |
-| **Título del Proyecto** | **AYNI: El Retorno del Guardián** |
-| **Género** | 3D Martial Arts Beat 'em up / Action RPG táctico |
-| **Perspectiva** | Tercera persona sobre el hombro (*Close Over-The-Shoulder cinematic*) |
-| **Inspiración de Combate** | *Sifu*, artes marciales andinas tradicionales (*Rumi Maki*) |
-| **Motor & Gráficos** | Unity 6 (`6000.3.23f1`) con Universal Render Pipeline (URP) |
-| **Plataformas Objetivo** | PC (Windows / Linux / Steam) y Consolas |
-| **Público Objetivo** | Amantes de la acción técnica, beat 'em ups desafiantes y mitología andina |
+| **Título del Proyecto** | **AYNI: El Retorno del Guardián (`v0.18.1`)** |
+| **Género** | 3D Martial Arts Beat 'em up / Acción Táctica en Tercera Persona |
+| **Perspectiva** | Tercera persona sobre el hombro (*Close Over-The-Shoulder* adaptable bajo techo y en combate) |
+| **Inspiración de Combate** | *Sifu*, *Sekiro*, artes marciales andinas (*Rumi Maki* / *Takanakuy*) y cosmovisión del Tawantinsuyu |
+| **Motor & Gráficos** | Unity 6 (`6000.3.23f1`) con Universal Render Pipeline (`URP 17.3.0`) |
+| **Plataformas Objetivo** | PC (Windows / Linux / macOS) y Navegador Web (WebGL en Unity Play) |
+| **Público Objetivo** | Jugadores de combate técnico exigente y entusiastas de la narrativa y mitología andina |
 
 ---
 
@@ -59,132 +59,94 @@ En la cima del nevado sagrado, junto al reloj solar del *Intihuatana*, Yari conf
 
 ## ⚙️ 2. MECÁNICAS PRINCIPALES DEL JUEGO
 
-```mermaid
-graph TD
-    A["Yari entra en Combate"] --> B["Ataques Rumi Maki / Paradas"]
-    B --> C["Aumenta Estructura del Enemigo"]
-    C -->|Barra llena| D["¡Postura ROTA (Stunned)!"]
-    D --> E{"Dilema Ayni"}
-    E -->|Tecla F: Venganza| F["Golpe Letal - Caída Kármica"]
-    E -->|Tecla X: Misericordia| G["Desarme y Purificación Ayni"]
-    
-    A --> H["Yari Recibe Daño Letal"]
-    H --> I["Talismán Illa Resucita"]
-    I --> J["Yari Envejece (+Años)"]
-    J --> K["+Daño Estructural / -Salud Máxima"]
-```
+El combate y la progresión del jugador se articulan en torno a cuatro pilares interdependientes:
+
+1. **Ofensiva y Lectura de Postura:** Al entrar en combate en una kancha o patrulla, Yari encadena golpes ligeros y pesados del **Rumi Maki** (con cancelación inmediata de recuperación al cubrirse o desplazarse), incrementa la barra de Estructura del rival y aprovecha desvíos perfectos o esquivas en el sitio para responder con contraataques potenciados.
+2. **Ruptura y Juicio Moral:** Una vez llena la barra de postura (`100` puntos en rivales comunes, `150` en Amaru y multiplicada en capitanes), los enemigos clave abren el **Juicio Ayni**, ralentizando el tiempo para decidir entre la ejecución letal (**Venganza**, `F` / `B`) o el desarme restaurativo (**Perdón Ayni**, `X` / `A`).
+3. **Resurrección y Envejecimiento Progresivo:** Si la salud de Yari llega a cero o cae al abismo sin protección del Apu, la pantalla ceremonial de la **Illa** (`AyniDeathAging`) cuenta con golpes de tambor los años cobrados según el contador consecutivo de caídas, actualizando sus atributos y cambiando su modelo 3D al superar los **35 años**.
+4. **Reciprocidad del Camino (Misiones Opcionales del Ayni):** Cada acción compasiva o de riesgo fuera del combate directo —recuperar el quipu robado, soltar las llamas del corral, salvar a las tejedoras, perdonar al Capitán del Tambo, honrar la apacheta, leer los quipus de Killa, consagrar ofrendas a la Pachamama o abrir jaulas de fauna— repercute directamente en ventaja táctica y narrativa durante el duelo final contra el jefe.
 
 ---
 
 ### A. Sistema de Estructura / Postura (*Posture Bar*)
 Inspirado directamente en la precisión táctica de *Sifu* y *Sekiro*:
-- Cada personaje posee dos barras: **Salud (HP)** y **Estructura (Postura)**.
-- Bloquear pasivamente absorbe el golpe pero acumula daño de postura.
-- **Desvío Perfecto (*Parry*):** Si se activa la guardia en la ventana de `0.22` segundos antes del impacto, Yari neutraliza el ataque, no recibe daño de postura y daña fuertemente la postura del agresor.
-- **Rotura de Postura:** Al saturar la barra de postura del enemigo, este queda vulnerable a una acción de remate o juicio.
+- Cada personaje posee dos barras minimalistas en el HUD (`AyniInkaUI`): **Salud (grana)** y **Estructura (oro)**.
+- Bloquear pasivamente absorbe el golpe pero acumula daño en la postura propia; la postura se regenera tras `1.2 s` sin recibir impactos (`18 pts/s`).
+- **Desvío Perfecto (*Parry*):** Activar la guardia dentro de `0.22 s` antes del impacto anula el daño, inflige `35` puntos de postura al agresor y habilita contraataque (`+60%` de daño estructural).
+- **Turnos y Combos Justos (`v0.18.1`):** Los rivales se turnan (`0.70–1.15 s` entre ataques de grupo) y dejan `0.42 s` de reacción tras aturdir a Yari dentro de un combo.
 
 ![Combate Rumi Maki e Impacto de Estructura](Assets/Art/GDD_Art/03_rumi_maki_combat.jpg)
 
 ---
 
 ### B. Mecánica de Envejecimiento del Talismán "Illa"
-- Yari comienza su viaje a los **20 años**.
-- Cada vez que su barra de salud llega a cero, el talismán se activa y resucita a Yari en el mismo punto de la pelea.
-- La primera muerte suma **+1 año**, la segunda **+2 años**, la tercera **+3 años**, incrementando el contador de muertes consecutivas.
-- **Evolución del personaje por edad:**
-  - **Juventud (20 - 35 años):** Máxima salud, resistencia a los golpes, gran velocidad de movimiento y esquiva ágil.
-  - **Madurez (36 - 55 años):** Equilibrio perfecto; mayor potencia de golpes pesados Rumi Maki y mayor ventana de parry.
-  - **Gran Maestro Anciano (56 - 75+ años):** Pelo blanco y aura solar mística. Su salud física es reducida (1-2 golpes pueden derribarlo), pero su poder místico causa daño de postura devastador y desbloquea técnicas secretas de los Apus.
-  - **Límite de Vida (75+ años):** Si el talismán se rompe por exceso de edad, la partida termina (*Game Over*) y el jugador debe reintentar el capítulo con la edad con la que comenzó ese valle.
+- Yari comienza su viaje a los **20 años** (`Youth`).
+- Cada vez que cae derrotado o se precipita a la quebrada (salvo que conserve una caída protegida por la **Bendición del Apu** en la apacheta), el talismán suma `+1`, `+2`, `+3`... años según el contador acumulado (`deathCounter`).
+- **Evolución física y visual (`AyniAgingSystem`):**
+  - **Juventud (`20 – 35` años):** Máxima agilidad (`1.15×`), `100%` de salud (`100 HP`) y modelo joven (`Yari_Rigged.fbx`).
+  - **Madurez (`36 – 55` años):** Transición automática al modelo 3D de **Yari Maduro (`Yari_Aged_Rigged.fbx`)**, mayor pegada espiritual (`1.25×`) y `85%` de salud física (`85 HP`).
+  - **Gran Maestro Anciano (`56 – 75` años):** Poder espiritual devastador (`1.60×` de daño), velocidad reducida (`0.85×`) y salud frágil (`60 HP`). Al alcanzar **75 años**, la Illa se quiebra (*Muerte Definitiva*).
+- **Rejuvenecimiento Compasivo:** Liberar las vicuñas de `K4` devuelve `2` años de vida y cada `3` ofrendas a la Pachamama devuelven `1` año, además de reducir el contador con cada Perdón Ayni.
 
 ![Mecánica de Envejecimiento de Yari](Assets/Art/GDD_Art/04_aging_mechanic.jpg)
 
 ---
 
 ### C. El Dilema Moral: Venganza vs. Purificación (Ayni)
-Al romper la estructura de cualquier jefe o líder usurpador:
-1. **Ejecutar (Tecla F - Golpe Letal):**
-   - Yari descarga su furia marcial acabando con el enemigo.
-   - Satisface el camino de la venganza inmediata, pero corrompe el talismán y conduce al **Final Trágico**.
-2. **Perdonar (Tecla X - Purificación Ayni):**
-   - Yari desarma al rival con técnica no letal y lo obliga a arrodillarse y restituir los recursos al pueblo.
-   - Purifica un año del talismán Illa y desbloquea el **Final Verdadero (Restauración del Tawantinsuyu)**.
+Al romper la estructura de jefes y líderes como el Capitán del Tambo (`K3`) o Amaru el Cazador:
+1. **Ejecutar (`F` / `B` — Venganza):**
+   - Yari acaba con el adversario. Conduce a degradación climática (*Ocaso de Cenizas* en el valle), rechazo de la apacheta por *Hucha* si ejecutó al capitán y pérdida definitiva de la redención en el desenlace.
+2. **Perdonar (`X` / `A` — Purificación Ayni):**
+   - Yari desarma al oponente sin matarlo. Reduce en `1` el contador consecutivo de muertes de la Illa, gana aliados y hace que los rivales rezagados se rindan, desatando lluvia purificadora y el renacimiento del bosque de queñuales (**ODS 15**).
 
 ---
 
 ## 🗺️ 3. ESTRUCTURA DE MISIONES Y JEFES
 
-```mermaid
-flowchart LR
-    M0["Prólogo: Templo en Llamas"] --> M1["Misión 1: Valle de las Sombras"]
-    M1 --> M2["Misión 2: Canteras de Bronce"]
-    M2 --> M3["Misión 3: Terrazas de Agua"]
-    M3 --> M4["Misión 4: Laboratorio de Oro"]
-    M4 --> M5["Clímax: Intihuatana Nevado"]
-```
+La campaña progresa de forma secuencial desde el prólogo nocturno en llamas hasta las cuatro regiones conflictivas del imperio y el clímax final en la cordillera:
 
-| Misión | Escenario Andino | Jefe Rival | Elemento Usurpado |
+| Misión | Escenario Andino | Jefe Rival | Recurso Usurpado y Enfoque ODS |
 | :--- | :--- | :--- | :--- |
-| **0. Prólogo** | Ciudadela Sagrada en Llamas | Capitán de Vanguardia | El Talismán Sagrado |
-| **1. Valle de las Sombras** | Selva alta andina y ruinas cubiertas de musgo | **Amaru el Cazador** | Fauna sagrada y plumas ceremoniales |
-| **2. Canteras de Piedra** | Minas de cobre y canteras megalíticas | **Túpac el Capataz de Bronce** | Herramientas y metales del pueblo |
-| **3. Terrazas y Acueductos** | Andenes de cultivo y cascadas secas | **Apo Rumi el Acaparador** | Las aguas sagradas y canales de riego |
-| **4. Palacio Alquímico** | Cámaras ceremoniales de transmutación | **Mama Churi la Alquimista** | El oro solar y las ofrendas rituales |
-| **5. Cumbre del Intihuatana** | Cordillera nevada a 5,000 m.s.n.m. | **General Sayri el Usurpador** | El Trono y la Armonía Cósmica |
+| **0. Prólogo** | Puente colgante sobre la garganta (*La Noche de las Cenizas*) | **General Sayri** y su Guardia de Bronce | Ruptura de la orden y despertar del Talismán Illa. |
+| **1. Valle de las Sombras** | Qhapaq Ñan (630 m), 4 Kanchas, Fauna del Antisuyo y Selva Quemada | **Amaru el Cazador** (2 Fases + Cerbatana) | Fauna sagrada y bosques de queñuales (**ODS 15** — Jugable completo en `v0.18.1`). |
+| **2. Canteras de Piedra** | Minas de cobre y canteras megalíticas | **Túpac el Capataz de Bronce** | Trabajo decente, herramientas y metales (**ODS 8 y ODS 12** — Diseñado). |
+| **3. Terrazas y Acueductos** | Andenes de cultivo y acueductos secos | **Apo Rumi el Acaparador** | Aguas sagradas y canales de riego (**ODS 6** — Diseñado). |
+| **4. Palacio Alquímico** | Cámaras ceremoniales de transmutación | **Mama Churi la Alquimista** | Oro solar y producción responsable (**ODS 12** — Diseñado). |
+| **5. Cumbre del Intihuatana** | Cordillera nevada a 5,000 m.s.n.m. | **General Sayri el Usurpador** | El Trono Solar y justicia restaurativa (**ODS 16** — Diseñado). |
 
 ---
 
 ## 🎮 4. ESQUEMA COMPLETO DE CONTROLES
 
-| Acción del Personaje | Teclado & Ratón (PC) | Mando (Xbox / PlayStation) | Descripción de Comportamiento |
+El sistema `AyniInput` detecta en vivo si el jugador utiliza teclado/ratón o mando de Xbox, actualizando automáticamente los iconos en pantalla:
+
+| Acción del Personaje | Teclado y Ratón (PC) | Mando (Xbox) | Descripción de Comportamiento |
 | :--- | :--- | :--- | :--- |
-| **Moverse (Trotar)** | `W`, `A`, `S`, `D` | Stick Izquierdo (L-Stick) | Desplazamiento relativo a la cámara en tercera persona |
-| **Sprint / Carrera Rápida** | Mantener `Shift Izquierdo` | Mantener `L3` (presionar stick) | Yari corre a 8.8 m/s con animación de carrera rápida |
-| **Agacharse / Modo Sigilo** | `C` (Alternar) / `Ctrl Izq` | `B` / `Círculo` | Reduce altura de colisión (1.15m); caminata agachada |
-| **Salto Dinámico** | `Espacio` | `A` / `Cruz` | Salto vertical con física de gravedad e impulso |
-| **Postura Relajada / Combate** | Automático | Automático | Brazos abajo en descanso; al combatir adopta guardia |
-| **Guardia / Parada Activa** | Mantener `Clic Derecho` o `G` | Mantener `LB` / `L1` | Postura defensiva; desvío (*Parry*) en ventana de 0.22s |
-| **Esquiva Sifu: Duck (Agachada)** | En Guardia + `S` o `Espacio` | En Guardia + Stick Abajo | Esquiva ágil bajo puñetazos altos y patadas |
-| **Esquiva Sifu: Jump (Salto)** | En Guardia + `W` | En Guardia + Stick Arriba | Salto evasivo sobre barridos de piernas y golpes bajos |
-| **Ataque Ligero Rumi Maki** | `Clic Izquierdo` | `X` / `Cuadrado` | Cadena rápida de puñetazos, golpes de palma y codazos |
-| **Ataque Pesado Rumi Maki** | `Q` o `E` | `Y` / `Triángulo` | Patada circular y golpe de piedra de alto impacto |
-| **Juicio: Golpe Letal (Venganza)**| `F` (con rival aturdido) | `RB` / `R1` | Ejecución final del enemigo con postura rota |
-| **Juicio: Ayni (Misericordia)** | `X` (con rival aturdido) | `RT` / `R2` | Desarme, perdón y restitución de equilibrio sagrado |
-| **Control de Cámara** | Movimiento del Ratón | Stick Derecho (R-Stick) | Órbita cinemática sobre el hombro |
-| **Liberar Cursor / Pausa** | `Escape` | `Start` / `Options` | Muestra el cursor del sistema y abre el menú |
+| **Moverse (Caminar / Correr)** | `W` `A` `S` `D` + mantener `Shift Izq.` | Stick Izquierdo (3 tramos) + `RT` / `L3` | Locomoción con inercia física (`20 m/s²`), rotación fluida en curva sin perder impulso y sprint (`4.9 m/s`). |
+| **Agacharse / Sigilo** | `C` (alternar) / `Ctrl Izq.` (mantener) | Botón `B` | Reduce la cápsula de colisión (`2.0 m` ➔ `1.15 m`) para pasar zonas bajas. |
+| **Parkour Contextual / Saltar Obstáculo** | `Espacio` (también automático corriendo) | Botón `A` | `YariTraversal` sin salto libre: salta obstáculos (`0.3–1.3 m`), trepa cornisas (`1.3–2.4 m`) o salta huecos corriendo (`3.6 m`). |
+| **Guardia y Desvío (*Parry*)** | Mantener `Clic Derecho` o `G` | Mantener `LB` | Planta los pies, corta recuperación tras golpear y ejecuta *Parry* en `0.22 s`. |
+| **Esquivas en el Sitio (*Avoid*)** | Guardia + `S` / `W` / `A`·`D` | Guardia + Stick (`↓` / `↑` / `← →`) | Agachada (*Duck*), saltito (*Jump*) y balanceo lateral (*Sway L/R*) sin desplazarse del punto. |
+| **Ataque Ligero / Pesado Rumi Maki** | `Clic Izquierdo` / `Q` o `E` | `X` / `Y` | Combos rápidos, golpes pesados, selección direccional y patada hacia atrás (`>115°`). |
+| **Fijar Blanco (*Lock-On*)** | `Tab` / `Clic Central` | `RB` o `R3` | Bloquea el encuadre compartido sobre el rival más cercano. |
+| **Interactuar (Misiones del Camino)** | Mantener `V` | Mantener `LT` | Libera llamas y jaulas, rompe trancas en llamas, lee quipus de Amaru, coloca piedra en la apacheta y consagra ofrendas. |
+| **Juicio Ayni (Venganza / Perdón)** | `F` (Venganza) / `X` (Perdón) | `B` (Rojo) / `A` (Verde) | Decisión moral cuando Amaru (Fase 2 `≤40%` HP) o el Capitán del Tambo tienen la postura rota. |
+| **Tutorial / Ayuda HUD / Pausa** | `F1` / `H` / `Esc` | `View` / Cruceta `↑` / `Menu` | Abre tutorial, alterna resumen de controles en pantalla o abre el menú de pausa con volumen persistente. |
 
 ---
 
 ## 🔄 5. BUCLE DE JUGABILIDAD (*GAMEPLAY LOOP*)
 
-```mermaid
-graph LR
-    subgraph Exploracion ["1. Exploración"]
-        E1["Recorrer caminos Qhapaq Ñan"]
-        E2["Descubrir santuarios y atajos"]
-    end
-    
-    subgraph Combate ["2. Combate Táctico"]
-        C1["Lectura de ataques rivales"]
-        C2["Parry / Esquivas Sifu"]
-        C3["Contraataque Rumi Maki"]
-    end
-    
-    subgraph Resolucion ["3. Resolución"]
-        R1["Romper Estructura"]
-        R2["Juicio Moral (F / X)"]
-        R3["Gestión de Edad / Talismán"]
-    end
-    
-    Exploracion --> Combate
-    Combate --> Resolucion
-    Resolucion --> Exploracion
-```
+El bucle jugable del Nivel 1 entrelaza tres momentos continuos que retroalimentan tanto la destreza táctica como la narrativa ética:
+
+1. **Exploración Viva y Decisiones en Tránsito:** Yari recorre el Qhapaq Ñan sorteando los ocho obstáculos variados (mediante parkour manual o auto-salto en carrera), esquivando o enfrentando patrullas móviles entre kanchas, observando la fauna andina viva (cóndores, llamas, alpacas, vicuñas, vizcachas y pumas guardianes) y eligiendo si desvía su ruta para honrar ofrendas, leer quipus biográficos de Amaru o aceptar la bendición de la apacheta.
+2. **Combate Táctico con Riesgo y Reciprocidad:** Dentro de cada kancha los rivales esperan visibles en rutinas ambientales (`Guard`, `Patrol`, `Rest`) y atacan por turnos usando telégrafos cromáticos. Simultáneamente, el jugador decide bajo presión de combate si protege objetivos secundarios (atrapar al corredor del quipu en `K1`, soltar el corral de llamas, abrir la puerta en llamas en `55 s` en `K2` o abrir las tres jaulas en `K4`) antes de pasar el umbral.
+3. **Resolución Moral, Evolución Física y Clímax Adaptativo:** Las decisiones acumuladas modifican mecánicamente la batalla en el puente contra **Amaru el Cazador** (anillo lector de dardos, veneno a la mitad, aliados animales, deserción de un Cazador de Élite o trampas de lazo) y culminan en el **Juicio Ayni**: perdonar regenera la selva quemada del Antisuyo (**ODS 15**), restaura la edad moral en la Illa y habilita el camino hacia el rango legendario **"Sumak Kawsay" (Guardián del Buen Vivir)**.
 
 ### Características Clave de la Experiencia:
-1. **Sensación de Impacto (*Game Feel*):** Cada puñetazo y patada de Rumi Maki posee micro-pausas de impacto (*hitstop*), partículas de piedra y polvo andino, y efectos sonoros de resonancia seca.
-2. **Cámara Dinámica Cinemática:** La cámara se acerca en combates cerrados sobre el hombro de Yari y se amplía en espacios abiertos para apreciar los abismos y la cordillera de los Andes.
-3. **Rejugabilidad y Maestría:** Completar el juego a una edad joven (con pocas o ninguna muerte) y perdonando a todos los jefes recompensa con el rango legendario de **"Sumak Kawsay" (Guardián del Buen Vivir)**.
+1. **Sensación de Impacto (*Game Feel*):** Cada puñetazo y patada de Rumi Maki posee micro-pausas de impacto (*hitstop*), chispas de sudor y polvo congeladas en el golpe, empuje direccional de cámara con ruido Perlin, vibración háptica XInput y música dinámica en tres tiempos sin cruces disonantes.
+2. **Cámara Cinematográfica Adaptativa:** Se ajusta instantáneamente frente a muros y techos bajos (`UpdateIndoor`), se acerca sobre el hombro sin atravesar geometría ni mostrar el interior de la malla y encuadra objetivos lejanos.
+3. **Interfaz Minimalista Inca y Narración Doblada:** El kit procedural `AyniInkaUI`, el medallón animado de `AyniDeathAging`, el diario `AyniLevelObjectives` y las 96 líneas habladas de `AyniVoice` eliminan el ruido visual manteniendo al jugador orientado en todo momento.
 
 ---
-*Documento de Diseño de Juego — Ayni: El Retorno del Guardián — Todos los derechos reservados.*
+*Documento de Diseño de Juego (GDD) — Ayni: El Retorno del Guardián (`v0.18.1`).*
