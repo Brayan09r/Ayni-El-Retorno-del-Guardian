@@ -1,12 +1,20 @@
-# 🎨 Prompts de Concept Art para Generación 3D (Tripo3D + Mixamo) — Prólogo y Jefes
+# 🎨 Prompts de Concept Art para Generación 3D (Tripo3D + Mixamo) — Prólogo y Jefes (`v0.18.1`)
 
 > **Especificación Técnica de Pipeline 3D:**  
 > Todos los prompts siguen el estándar validado del proyecto (`ConceptArt/Rivales/prompts.md`): **A-pose simétrica a 45°**, manos abiertas con los 5 dedos separados y visibles, pies firmemente plantados, fondo gris neutro uniforme e iluminación plana de estudio sin sombras proyectadas ni armas en las manos, listos para conversión directa a malla FBX en **Tripo3D** y auto-rigging en **Mixamo**.
 
+| Jefe / Rol | Activo 3D / Referencia Visual Existente | Estado en `v0.18.1` |
+| :--- | :--- | :--- |
+| **General Sayri** *(Prólogo + Misión 5)* | [`GeneralSayri_Rigged.fbx`](../../Assets/Art/Characters/GeneralSayri_Rigged.fbx) · [`General_Sayri.prefab`](../../Assets/Prefabs/General_Sayri.prefab) · [`jefe_general_sayri_frente.png`](jefe_general_sayri_frente.png) | **Integrado en prólogo (`083d2e0`)** con iluminación nocturna reforzada desde la garganta (`d43b018`); pendiente incluir su modelo visible en el golpe inicial fuera de cuadro y escalar su set de combate para la Misión 5. |
+| **Amaru el Cazador** *(Misión 1 · Antisuyo)* | [`Amaru_Rigged.fbx`](../../Assets/Art/Characters/Amaru_Rigged.fbx) · [`01_jefe_amaru_pose_neutral.jpg`](../../Assets/Art/Characters/01_jefe_amaru_pose_neutral.jpg) | **Jefe completo en Nivel 1 (`v0.18.1`):** espera/acecho (`AyniBossIntro`, `AyniHunterStalker`), `4` quipus de Killa, `11` ataques variados, Fase 2 con ráfagas rápidas de `4` dardos + `2` Cazadores, aliados puma/cóndor y desenlace moral (*Ayni / Venganza*). |
+| **Túpac** *(Misión 2)* | [`04_jefe_tupac_pose_neutral.jpg`](../../Assets/Art/Characters/04_jefe_tupac_pose_neutral.jpg) | Concept neutral existente; pendiente generar láminas A-pose (`jefe_tupac_capataz_*`) y malla riggeada FBX. |
+| **Apo Rumi** *(Misión 3)* | [`02_jefe_apo_rumi_pose_neutral.jpg`](../../Assets/Art/Characters/02_jefe_apo_rumi_pose_neutral.jpg) | Concept neutral existente; pendiente generar láminas A-pose (`jefe_apo_rumi_*`) y malla riggeada FBX. |
+| **Mama Churi** *(Misión 4)* | [`03_jefe_mama_churi_pose_neutral.jpg`](../../Assets/Art/Characters/03_jefe_mama_churi_pose_neutral.jpg) | Concept neutral existente; pendiente generar láminas A-pose (`jefe_mama_churi_*`) y malla riggeada FBX. |
+
 ---
 
 ## 1. GENERAL SAYRI — EL USURPADOR (Prólogo en el Puente Colgante y Jefe Final Misión 5)
-- **Estado de Producción 3D:** **Completado e integrado (`083d2e0`)** — Láminas [`jefe_general_sayri_frente.png`](jefe_general_sayri_frente.png) y [`jefe_general_sayri_espalda.png`](jefe_general_sayri_espalda.png) convertidas en malla Humanoid [`GeneralSayri_Rigged.fbx`](../../Assets/Art/Characters/GeneralSayri_Rigged.fbx) (`2.15 m`), texturas PBR (`Sayri_Diffuse`, `Sayri_Normal`, `Sayri_MetallicRoughness`), animación [`Sayri_Walk.fbx`](../../Assets/Art/Characters/Animations/Sayri_Walk.fbx) y prefab [`General_Sayri.prefab`](../../Assets/Prefabs/General_Sayri.prefab) mediante [`AyniAmaruSetup.SetupSayri()`](../../Assets/Editor/AyniAmaruSetup.cs).
+- **Estado de Producción 3D:** **Completado e integrado (`083d2e0`)** — Láminas [`jefe_general_sayri_frente.png`](jefe_general_sayri_frente.png) y [`jefe_general_sayri_espalda.png`](jefe_general_sayri_espalda.png) convertidas en malla Humanoid [`GeneralSayri_Rigged.fbx`](../../Assets/Art/Characters/GeneralSayri_Rigged.fbx) (`2.15 m`), texturas PBR (`Sayri_Diffuse`, `Sayri_Normal`, `Sayri_MetallicRoughness`), animación [`Sayri_Walk.fbx`](../../Assets/Art/Characters/Animations/Sayri_Walk.fbx) y prefab [`General_Sayri.prefab`](../../Assets/Prefabs/General_Sayri.prefab) mediante [`AyniAmaruSetup.SetupSayri()`](../../Assets/Editor/AyniAmaruSetup.cs). Con el ajuste `v0.17.0` (`d43b018`), el prólogo nocturno añade iluminación de contra desde la garganta y arco lento sobre la Illa; queda abierto mostrar su malla en el plano del golpe inicial (`MISIONES_Y_RECOMPENSAS_NIVEL_1.md` §11).
 - **Silueta:** Imponente, marcial y regia (general inca renegado con pectoral solar oscurecido y hombreras de bronce).
 - **Color dominante:** Negro obsidiana, oro envejecido y rojo carmesí imperial.
 
