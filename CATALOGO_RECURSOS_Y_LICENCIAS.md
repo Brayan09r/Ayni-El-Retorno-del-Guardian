@@ -1,58 +1,62 @@
 # 📦 CATÁLOGO DE RECURSOS MULTIMEDIA, AUDIO Y LICENCIAS
-# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.8.0`)
+# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.18.1`)
 
-> **Inventario Técnico de Activos 3D, Animaciones, Audio Procedural, Shaders, Tipografías, Fauna y Auditoría de Licencias**  
-> **Motor:** Unity 6 (`6000.3.23f1`) · **Trazabilidad Legal:** Origen y licencia verificados fila por fila (con registro explícito de activos en auditoría)
+> **Inventario Técnico de Activos 3D, Animaciones, Audio Procedural, Voces, Shaders, Tipografías, Fauna y Auditoría de Licencias**  
+> **Motor:** Unity 6 (`6000.3.23f1`) · **Trazabilidad Legal:** Origen, autoría y licencia verificados fila por fila
 
 ---
 
 ## 📌 1. RESUMEN DE ACTIVOS Y ESTADO DE LICENCIAMIENTO
 
-El repositorio de **AYNI: El Retorno del Guardián** documenta el origen técnico y la licencia de cada categoría de activos integrados. Los sistemas centrales de audio, shaders, arquitectura incaica y animaciones tácticas son de producción propia o síntesis por código, mientras que las fuentes tipográficas y paquetes externos registran su licencia específica o su estado actual de revisión antes de distribución pública:
+El repositorio de **AYNI: El Retorno del Guardián** documenta el origen técnico y la licencia de cada categoría de activos integrados. Los sistemas centrales de audio, voces en dominio público/CC-BY, shaders, arquitectura incaica, fauna low-poly y animaciones tácticas son de producción propia o síntesis por código, mientras que los modelos externos, fuentes tipográficas y música Suno registran su licencia específica o estado de verificación:
 
 | Categoría de Recurso | Ruta Real en el Proyecto | Cantidad | Origen, Autoría y Licencia Verificada |
 | :--- | :--- | :---: | :--- |
-| **Modelos 3D de Personajes (`.fbx`)** | `Assets/Art/Characters/` | 7 | Láminas A-pose propias + **Tripo3D** + Auto-rig en **Adobe Mixamo** (Uso propio del proyecto) |
-| **Prefabs de Rivales y Jefes (`.prefab`)** | `Assets/Prefabs/` | 5 | Generados en Editor con [`AyniRivalSetup.cs`](Assets/Editor/AyniRivalSetup.cs) y [`AyniAmaruSetup.cs`](Assets/Editor/AyniAmaruSetup.cs) |
-| **Fauna en Escena (Llama y Puma)** | `Assets/Art/Animals/Llama.obj`, `Assets/Art/Animals/PumaTripo/Puma_Tripo.fbx` | 2 mallas | Puma: GLB de Tripo proporcionado por Junior, convertido y animado en Blender. Llama: procedencia todavía pendiente. |
-| **Fauna Andina Procedural (Cóndor, Llama, Alpaca, Vicuña, Vizcacha y Zorro)** | `Assets/Scripts/World/Fauna/` + [`AyniFaunaSetup.cs`](Assets/Editor/AyniFaunaSetup.cs) | 6 especies · 39 en escena | **Producción propia** generada por código con primitivas low-poly (sin mallas ni texturas externas); no depende de `Llama.obj` ni del puma de Tripo. Ver [`FAUNA_ANDINA.md`](FAUNA_ANDINA.md) |
-| **Paquete Auxiliar de Animales** | `Assets/ithappy/Animals_FREE/` | Paquete 3D | *Animals FREE* por **ithappy** (Unity Asset Store Standard EULA; presente en repo, no usado para pumas/llamas de la aldea) |
-| **Animaciones de Combate/Locomoción (`.fbx`)** | `Assets/Art/Characters/Animations/` | 30 | **Adobe Mixamo** (Esqueleto Humanoid, 30 fps; licencia gratuita de uso en proyectos para titulares de cuenta Adobe) |
+| **Modelos 3D de Personajes (`.fbx`)** | `Assets/Art/Characters/` | 8 riggeados (+2 base) | Láminas A-pose propias + **Tripo3D** + Auto-rig en **Adobe Mixamo** (incluye `Yari_Aged_Rigged.fbx` y `GeneralSayri_Rigged.fbx`) |
+| **Prefabs de Yari Maduro, Rivales y Sayri (`.prefab`)** | `Assets/Prefabs/` | 6 | Generados en Editor con [`AyniRivalSetup.cs`](Assets/Editor/AyniRivalSetup.cs), [`AyniAmaruSetup.cs`](Assets/Editor/AyniAmaruSetup.cs) y [`AyniYariAgedSetup.cs`](Assets/Editor/AyniYariAgedSetup.cs) |
+| **Fauna 3D Animada del Antisuyo (`.fbx` + prefabs)** | `Assets/Art/Fauna/` + `Assets/Resources/Fauna/` | 4 especies | Cóndor, Llama, Vicuña y Vizcacha riggeados y configurados con [`AyniFauna3DSetup.cs`](Assets/Editor/AyniFauna3DSetup.cs) (sustituye en ejecución a las estatuas de `Llama.obj` vía `AyniStaticLlamaSwap`) |
+| **Fauna en Escena (Llama y Puma Tripo)** | `Assets/Art/Animals/Llama.obj`, `Assets/Art/Animals/PumaTripo/Puma_Tripo.fbx` | 2 mallas | Puma: GLB de Tripo proporcionado por Junior, optimizado a 18,000 triángulos y animado en Blender. Llama estática: reemplazada al iniciar por `Fauna_Llama.prefab`; procedencia original aún en auditoría |
+| **Fauna Andina Procedural (Cóndor, Llama, Alpaca, Vicuña, Vizcacha y Zorro)** | `Assets/Scripts/World/Fauna/` + [`AyniFaunaSetup.cs`](Assets/Editor/AyniFaunaSetup.cs) | 6 especies · 39 en escena | **Producción propia** generada por código con primitivas low-poly y materiales URP compartidos (respaldo independiente de mallas externas). Ver [`FAUNA_ANDINA.md`](FAUNA_ANDINA.md) |
+| **Paquete Auxiliar de Animales** | `Assets/ithappy/Animals_FREE/` | Paquete 3D | *Animals FREE* por **ithappy** (Unity Asset Store Standard EULA; presente en repo, no usado para pumas ni rebaños de la aldea) |
+| **Animaciones de Combate y Locomoción (`.fbx`)** | `Assets/Art/Characters/Animations/` | 45 | **Adobe Mixamo** (Esqueleto Humanoid, 30 fps; incluye 11 clips de ataque variados para enemigos y `Sayri_Walk.fbx`) |
 | **Animaciones Procedurales (`.anim`)** | `Assets/Art/Characters/Animations/Generadas/` | 11 | Producción propia sintetizada por código en [`AyniAnimationForge.cs`](Assets/Editor/AyniAnimationForge.cs) |
-| **Efectos de Sonido y Música (`.wav`)** | `Assets/Resources/AyniAudio/` | 42 | Producción propia por síntesis matemática en Python ([`generar_sfx.py`](Herramientas/Audio/generar_sfx.py)) |
-| **Música del Nivel 1 (`.mp3`)** | `Assets/Resources/AyniAudio/musica_*.mp3` | 3 | Generada con **Suno** por Benn Julius (plan gratuito: uso no comercial, válido para el proyecto académico; para una publicación comercial habría que regenerarla con un plan de pago). Pistas: exploración, combate y Amaru; las reproduce `AyniLevelMusic.cs` |
-| **Voces de los subtítulos (`.ogg`)** | `Assets/Resources/AyniVoces/` | 78 | Síntesis de voz con **Piper** (rhasspy/piper, MIT) desde [`voces_guion.txt`](Herramientas/Audio/voces_guion.txt) con [`generar_voces.py`](Herramientas/Audio/generar_voces.py). Voces: `es-carlfm-x-low` (dataset carlfm01, **dominio público**) para la narración, Amaru, el Capitán y Yari; `es-mls_10246-low` (Multilingual LibriSpeech, **CC BY 4.0**: hay que citarlo en los créditos) para la tejedora. Las reproduce `AyniVoice.cs` |
+| **Efectos de Sonido y Fauna (`.wav`)** | `Assets/Resources/AyniAudio/` | 45 | Producción propia por síntesis matemática en Python ([`generar_sfx.py`](Herramientas/Audio/generar_sfx.py): 42 base + 3 de fauna) |
+| **Gritos de Esfuerzo y Dolor (`.wav`)** | `Assets/Resources/AyniAudio/esfuerzo_*`, `dolor_*` | 11 | Síntesis formántica propia ([`generar_esfuerzos.py`](Herramientas/Audio/generar_esfuerzos.py)); desactivados por defecto (`CombatFeedback.GruntsEnabled = false`) |
+| **Música del Nivel 1 (`.mp3`)** | `Assets/Resources/AyniAudio/musica_*.mp3` | 3 | Generada con **Suno** por Benn Julius (plan gratuito: uso no comercial válido para el proyecto académico). Pistas: exploración, combate y Amaru (`AyniLevelMusic.cs`) |
+| **Voces de Subtítulos (`.ogg`)** | `Assets/Resources/AyniVoces/` | 96 | Síntesis con **Piper** (rhasspy/piper, MIT) desde [`voces_guion.txt`](Herramientas/Audio/voces_guion.txt) vía [`generar_voces.py`](Herramientas/Audio/generar_voces.py): `es-carlfm-x-low` (**dominio público**) y `es-mls_10246-low` (**CC BY 4.0**, requiere crédito) |
 | **Shaders Gráficos URP (`.shader`)** | `Assets/Shaders/` | 6 | Producción propia escrita a medida en **HLSL / ShaderLab** |
-| **Iluminación Ceremonial Andina** | Escena / [`AyniLightingSetup.cs`](Assets/Editor/AyniLightingSetup.cs) | 24 + 5 + 6 | Producción propia procedural (24 antorchas, 5 fogatas y 6 rayos solares volumétricos) |
-| **Arquitectura Inca y Vegetación** | Procedural en Escena / Runtime | 4 Kanchas + Bosques | Producción propia ([`AyniVillageBuilder.cs`](Assets/Editor/AyniVillageBuilder.cs) y [`AyniReforestation.cs`](Assets/Scripts/Story/AyniReforestation.cs)) |
-| **Infografías y Arte Conceptual (`.jpg`/`.png`)** | `Assets/Art/GDD_Art/`, `Controls_Art/`, `ConceptArt/` | 28 | Ilustraciones conceptuales propias asistidas por IA para GDD, controles, rivales y jefes |
+| **Iluminación Ceremonial y Selva Quemada** | Escena / [`AyniLightingSetup.cs`](Assets/Editor/AyniLightingSetup.cs) / [`AyniBurntForest.cs`](Assets/Editor/AyniBurntForest.cs) | 24 + 5 + 6 + Selva | Producción propia procedural (24 antorchas, 5 fogatas, 6 rayos solares volumétricos y malla combinada `Selva_Mallas.asset`) |
+| **Arquitectura Inca, Misiones y Vegetación** | Procedural en Escena / Runtime | 4 Kanchas + Camino | Producción propia ([`AyniVillageBuilder.cs`](Assets/Editor/AyniVillageBuilder.cs), [`AyniReforestation.cs`](Assets/Scripts/Story/AyniReforestation.cs) y props de kanchas/ofrendas) |
+| **Infografías y Arte Conceptual (`.jpg`/`.png`)** | `Assets/Art/GDD_Art/`, `Controls_Art/`, `ConceptArt/` | 31 | Ilustraciones conceptuales propias asistidas por IA para GDD (`12`), controles (`6`) y láminas A-pose de rivales y jefes (`13`) |
 
 ---
 
 ## 🧍 2. CATÁLOGO DE MODELOS 3D, PREFABS DE PERSONAJES Y FAUNA
 
-Todos los personajes humanos utilizan configuración **Humanoid Avatar** en Unity con texturas **PBR (Diffuse, Normal, MetallicRoughness)**:
+Todos los personajes humanos utilizan configuración **Humanoid Avatar** en Unity con texturas **PBR (Diffuse, Normal, MetallicRoughness/Smoothness)**:
 
 | Personaje / Entidad | Ruta Real del Activo en el Repositorio | Rol en el Juego | Origen y Estado de Licencia |
 | :--- | :--- | :--- | :--- |
-| **Yari (El Guardián)** | `Assets/Art/Characters/Yari_Character.fbx` (`1.80 m`) | Protagonista jugable | Lámina propia + Tripo3D + Mixamo (Propio) |
-| **Amaru el Cazador** | `Assets/Art/Characters/Amaru_Rigged.fbx` (`1.80–1.92 m`) | Jefe del Nivel 1 (2 Fases + Cerbatana) | Lámina propia + Tripo3D + Mixamo (Propio) |
-| **General Sayri (El Usurpador)** | `Assets/Art/Characters/GeneralSayri_Rigged.fbx` (`2.15 m`) + `Assets/Prefabs/General_Sayri.prefab` | Antagonista en el puente del prólogo (`083d2e0`) y Jefe Final | `ConceptArt/Jefes_y_Prologo/jefe_general_sayri_*.png` + **Tripo3D** (malla y mapas PBR `Sayri_Diffuse/Normal/MetallicRoughness`) + **Mixamo** (`Sayri_Walk.fbx`) |
-| **Rastreador (`K1`)** | `Assets/Prefabs/Rival_1_Rastreador.prefab` (`1.78 m`) | Rival ágil del Puesto de Chasquis | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
+| **Yari (Joven · 20–35 años)** | `Assets/Art/Characters/Yari_Rigged.fbx` + `M_Yari_PBR.mat` | Protagonista base jugable (`Visual_Yari_3D`) | Lámina propia + Tripo3D + Mixamo (Propio) |
+| **Yari Maduro (+10 años · ≥ 36 años)** | `Assets/Art/Characters/Yari_Aged_Rigged.fbx` + `Assets/Prefabs/Yari_Aged.prefab` + `M_Yari_Aged_PBR.mat` | Modelo alternativo activado automáticamente por `AyniAgingSystem` (`v0.10.0`) | GLB texturizado Tripo (`yari_aged_10_years.glb`) + auto-rig Mixamo (Propio) |
+| **Amaru el Cazador** | `Assets/Art/Characters/Amaru_Rigged.fbx` (`1.80–1.92 m`) | Jefe del Nivel 1 (acecho en camino, estribo y 2 Fases + Cerbatana) | Lámina propia + Tripo3D + Mixamo (Propio) |
+| **General Sayri (El Usurpador)** | `Assets/Art/Characters/GeneralSayri_Rigged.fbx` (`2.15 m`) + `Assets/Prefabs/General_Sayri.prefab` | Antagonista en el puente del prólogo (`083d2e0`) y Jefe Final | `ConceptArt/Jefes_y_Prologo/jefe_general_sayri_*.png` + **Tripo3D** (PBR) + **Mixamo** (`Sayri_Walk.fbx`) |
+| **Rastreador (`K1`)** | `Assets/Prefabs/Rival_1_Rastreador.prefab` (`1.78 m`) | Rival ágil del Puesto de Chasquis y corredor del quipu (`AyniQuipuChase`) | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
 | **Saqueador (`K2`)** | `Assets/Prefabs/Rival_2_Saqueador.prefab` (`1.76 m`) | Rival robusto de la Kancha de los Tejedores | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
-| **Guardia del Tambo (`K3`)** | `Assets/Prefabs/Rival_3_GuardiaTambo.prefab` (`1.86 m`) | Rival defensivo del Tambo del Camino | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
-| **Cazador de Élite (`K4`)** | `Assets/Prefabs/Rival_4_CazadorElite.prefab` (`1.88 m`) | Rival de élite de la Portada del Cazador | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
-| **Llama Andina** | `Assets/Art/Animals/Llama.obj` + `textures/Llama_BaseColor.png` | Fauna en campos abiertos cercanos a la aldea (`53bd376`) | **⚠️ Origen externo por documentar:** pendiente confirmar autor, URL y licencia abierta con `@JuniorEspiritu` |
-| **Puma Tripo** | `Assets/Art/Animals/PumaTripo/` | Ocho pumas territoriales: reposo, carrera, ataque y regreso al origen | Fuente: `tripo_pbr_model_44c7fb93-bc3d-468a-8a82-b60d275eccb3_meshopt.glb`, proporcionada por Junior desde Tripo. Optimizado a 18.000 triángulos, con dos texturas de 1024 px y tres clips propios. Las condiciones de la cuenta/exportación de Tripo no se adjuntaron; no se declara CC0. |
+| **Guardia del Tambo (`K3`)** | `Assets/Prefabs/Rival_3_Guardia.prefab` (`1.86 m`) | Rival defensivo y plantilla visual del Capitán del Tambo (`AyniTamboCaptain`) | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
+| **Cazador de Élite (`K4`)** | `Assets/Prefabs/Rival_4_CazadorElite.prefab` (`1.88 m`) | Rival de élite de la Portada del Cazador y refuerzos de Amaru | `ConceptArt/Rivales/` + Tripo3D + Mixamo (Propio) |
+| **Fauna 3D Animada (Cóndor, Llama, Vicuña, Vizcacha)** | `Assets/Art/Fauna/*_Rigged_Animated.fbx` + `Assets/Resources/Fauna/Fauna_*.prefab` | Fauna animada en el nivel, rebaños, crías/aliados enjaulados y sustitución de estatuas | Modelos riggeados configurados en [`AyniFauna3DSetup.cs`](Assets/Editor/AyniFauna3DSetup.cs) con texturas PBR y clips propios (`Llama_Run_Galope`, `Vicuna_Run_Galope`) |
+| **Llama Estática (Referencia Inicial)** | `Assets/Art/Animals/Llama.obj` + `textures/Llama_BaseColor.png` | Posiciones iniciales en pradera (`AyniStaticLlamaSwap` las reemplaza al iniciar por `Fauna_Llama.prefab`) | **⚠️ Origen externo por documentar:** pendiente confirmar autor y licencia abierta |
+| **Puma Tripo** | `Assets/Art/Animals/PumaTripo/Puma_Tripo.fbx` + `Puma_Tripo_Enemigo.prefab` | Ocho pumas guardianes territoriales con manada protectora (`PumaTerritory`) | Fuente Tripo (`tripo_pbr_model_44c7fb93..._meshopt.glb`), optimizado a 18,000 triángulos; pendiente adjuntar comprobante de exportación Tripo |
 
-### 2.1. Nota de Auditoría sobre Activos de Fauna (`Assets/Art/Animals/`)
-El puma anterior y sus archivos `.ddsc.DECA.REFERENCE` se sustituyeron por el GLB de Tripo proporcionado por Junior. El modelo experimental anterior también se retiró. Se conservan las ocho posiciones del mapa, usando un solo prefab compartido. Sigue pendiente documentar autor y licencia de `Llama.obj`, y conservar el comprobante de condiciones de la exportación de Tripo.
+### 2.1. Nota de Auditoría sobre Activos de Fauna (`Assets/Art/Animals/` y `Assets/Art/Fauna/`)
+El puma anterior con archivos `.ddsc.DECA.REFERENCE` y la carpeta obsoleta `Assets/Tiger/` fueron eliminados por completo del proyecto y sustituidos por el modelo `Puma_Tripo.fbx`. Asimismo, las estatuas estáticas de `Llama.obj` son sustituidas automáticamente en tiempo de ejecución por los prefabs animados de `Assets/Resources/Fauna/` (`AyniStaticLlamaSwap`), manteniendo la fauna procedural en [`Assets/Scripts/World/Fauna/`](Assets/Scripts/World/Fauna/) como respaldo 100% libre de dependencias externas. Sigue pendiente documentar autor/licencia de `Llama.obj` y archivar los términos de exportación de Tripo para distribución comercial.
 
 ---
 
-## 🥋 3. CATÁLOGO DE ANIMACIONES (41 CLIPS EN TOTAL: 30 MIXAMO + 11 FRAGUA)
+## 🥋 3. CATÁLOGO DE ANIMACIONES (56 CLIPS EN PERSONAJES: 45 FBX + 11 FRAGUA)
 
-Además de los 29 clips marciales y de locomoción de Yari, rivales y Amaru en `Assets/Art/Characters/Animations/`, el commit `083d2e0` incorporó el clip **`Sayri_Walk.fbx`** (caminata solemne en bucle con *Root Rotation/Position* bloqueados, vinculado a `GeneralSayri_AnimatorController.controller`).
+Los personajes humanoides comparten **45 clips `.fbx`** en `Assets/Art/Characters/Animations/` —que incluyen los movimientos de locomoción, guardia, esquivas, derribos, combate ligero/pesado, `Sayri_Walk.fbx` y la variedad completa de golpes para los arquetipos enemigos (`Heavy_Elbow`, `Heavy_Uppercut`, `Heavy_Headbutt`, `Heavy_FrontKick`, `Heavy_Overhand`, `Shove_Push`, `Light_Punch_1..4`)— junto con **11 clips procedurales** sintetizados en Unity. En paralelo, `Assets/Art/Fauna/` aporta los clips de vuelo, galope y salto propios de las 4 especies 3D animadas.
 
 ### 3.1. Las 11 Animaciones Sintetizadas en la Fragua ([`AyniAnimationForge.cs`](Assets/Editor/AyniAnimationForge.cs))
 Todas llevan la etiqueta `SinIK` en el Animator Controller para evitar que `FootIK` y `AndeanCombatStanceModifier` deformen las piernas durante maniobras aéreas, esquivas o parkour:
@@ -60,7 +64,7 @@ Todas llevan la etiqueta `SinIK` en el Animator Controller para evitar que `Foot
 | Archivo `.anim` (`Animations/Generadas/`) | Estado en el Animator | Duración | Función en Jugabilidad |
 | :--- | :--- | :---: | :--- |
 | `Yari_Avoid_Duck.anim` | `Avoid_Duck` | `0.44 s` | Esquiva en el sitio agachando el torso ante ataques altos. |
-| `Yari_Avoid_Jump.anim` | `Avoid_Jump` / `Hunter_Leap` | `0.45 s` | Saltito en el sitio recogiendo piernas ante barridos bajos. |
+| `Yari_Avoid_Jump.anim` | `Avoid_Jump` / `Hunter_Leap` | `0.45 s` | Saltito en el sitio recogiendo piernas ante barridos bajos y trampas de lazo. |
 | `Yari_Avoid_SwayL.anim` | `Avoid_SwayL` | `0.46 s` | Balanceo lateral izquierdo (extraído de `Dodge_Left` con guardia). |
 | `Yari_Avoid_SwayR.anim` | `Avoid_SwayR` | `0.46 s` | Balanceo lateral derecho (extraído de `Dodge_Right` con guardia). |
 | `Yari_Back_Kick.anim` | `Atk_BackKick` | `0.52 s` | Patada trasera directa cuando el rival elegido está a la espalda (`>115°`). |
@@ -68,25 +72,26 @@ Todas llevan la etiqueta `SinIK` en el Animator Controller para evitar que `Foot
 | `Yari_Fall_Back.anim` | `Fall_Back` | `1.40 s` | Caída dramática de espaldas hacia el abismo en el prólogo y quebrada. |
 | `Yari_Land_Hard.anim` | `Land_Hard` | `0.55 s` | Aterrizaje pesado al caer desde más de `3.5 m` de altura. |
 | `Gen_Roar.anim` | `Phase_Roar` | `1.80 s` | Grito de guerra de Amaru al iniciar su Segunda Fase (*"Desatado"*). |
-| `Yari_Vault.anim` (`v0.8.0`) | `Traversal_Vault` | `0.55 s` | Salto de valla estilo Sifu con mano de apoyo sobre obstáculos bajos (`0.3–1.3 m`). |
-| `Yari_Climb.anim` (`v0.8.0`) | `Traversal_Climb` | `0.78 s` | Trepada ágil de cornisa con agarre de manos e impulso hacia arriba (`1.3–2.4 m`). |
+| `Yari_Vault.anim` | `Traversal_Vault` | `0.55 s` | Salto de valla estilo Sifu con mano de apoyo sobre obstáculos bajos (`0.3–1.3 m`). |
+| `Yari_Climb.anim` | `Traversal_Climb` | `0.78 s` | Trepada ágil de cornisa con agarre de manos e impulso hacia arriba (`1.3–2.4 m`). |
 
 ---
 
-## 🔊 4. CATÁLOGO DE LOS 42 ARCHIVOS DE AUDIO SINTETIZADOS (`Assets/Resources/AyniAudio/`)
+## 🔊 4. CATÁLOGO DE AUDIO SINTETIZADO, MÚSICA SUNO Y VOCES PIPER (`AyniAudio` y `AyniVoces`)
 
-Generados mediante [`Herramientas/Audio/generar_sfx.py`](Herramientas/Audio/generar_sfx.py) (frecuencia de muestreo `44,100 Hz`, PCM 16-bit), garantizando **cero problemas de copyright**:
+El repositorio aloja **59 archivos en `Assets/Resources/AyniAudio/`** y **96 líneas habladas en `Assets/Resources/AyniVoces/`** (verificables con `Herramientas/Audio/`):
 
-| Categoría | Archivos `.wav` en `Assets/Resources/AyniAudio/` | Disparador en Código |
-| :--- | :--- | :--- |
-| **Impactos de Combate** | `golpe_ligero_1..3.wav`, `golpe_pesado_1..3.wav`, `remate.wav`, `golpe_recibido_1..2.wav` | `CombatFeedback.cs` / `YariCombatController.cs` |
-| **Defensa y Postura** | `bloqueo_1..2.wav`, `parry_1..2.wav`, `esquiva_1..2.wav`, `postura_rota.wav` | `YariCombatController.cs` / `StructureSystem.cs` |
-| **Zumbidos (Whooshes)** | `aire_ligero_1..3.wav`, `aire_pesado_1..2.wav` | `YariCombatController.cs` / `EnemyController.cs` |
-| **Locomoción y Caídas** | `paso_piedra_1..4.wav`, `salto.wav`, `aterrizaje.wav`, `aterrizaje_pesado.wav`, `caida_viento.wav`, `caida_agua.wav` | `AyniFootsteps.cs` / `YariCombatController.cs` / `YariTraversal.cs` |
-| **Jefe Amaru (Fase 2)** | `cerbatana_disparo.wav`, `dardo_impacto.wav`, `veneno_pulso.wav`, `jefe_rugido.wav` | `AmaruHunter.cs` / `AyniBossPhaseDirector.cs` |
-| **Historia y Juicio Ayni** | `juicio_tambor.wav`, `ayni_perdon_campanas.wav`, `venganza_golpe.wav`, `illa_resurreccion.wav` | `AyniJudgment.cs` / `AyniLevelOutcome.cs` / `IllaTalismanSystem.cs` |
-| **Ambiente y Música** | `viento_andino_loop.wav`, `fuego_loop.wav`, `lluvia_loop.wav`, `quena_prologo.wav`, `tambores_kancha.wav` | `AyniLevelAmbience.cs` / `AyniPrologue.cs` |
-| **Interfaz (UI)** | `ui_mover.wav`, `ui_confirmar.wav`, `ui_pausa.wav` | `AyniPauseMenu.cs` / `AyniTutorial.cs` |
+| Categoría | Archivos Reales en `Resources/` | Script / Herramienta | Origen y Licencia |
+| :--- | :--- | :--- | :--- |
+| **Impactos y Combate** | `golpe_ligero_1..3.wav`, `golpe_fuerte_1..3.wav`, `remate.wav`, `swing_ligero_1..3.wav`, `swing_fuerte_1..2.wav` | `CombatFeedback.cs` / [`generar_sfx.py`](Herramientas/Audio/generar_sfx.py) | Síntesis matemática en Python (Propio, sin copyright) |
+| **Defensa y Postura** | `bloqueo_1..2.wav`, `parry.wav`, `esquiva.wav`, `esquiva_mov_1..2.wav`, `postura_rota.wav` | `YariCombatController.cs` / `StructureSystem.cs` | Síntesis matemática en Python (Propio) |
+| **Locomoción y Caídas** | `paso_piedra_1..4.wav`, `salto.wav`, `aterrizaje.wav`, `aterrizaje_fuerte.wav`, `caida_viento.wav`, `chapuzon.wav` | `AyniFootsteps.cs` / `YariTraversal.cs` / `AyniAbyssRescue.cs` | Síntesis matemática en Python (Propio) |
+| **Dardos y Fauna** | `dardo_lanzado.wav`, `dardo_impacto.wav`, `veneno.wav`, `jaula_rota.wav`, `condor_aviso.wav`, `puma_rugido.wav` | `AmaruHunter.cs` / `AyniCaptiveCages.cs` / `AyniFreedAllies.cs` | Síntesis matemática en Python (Propio) |
+| **Narrativa y Juicio** | `juicio.wav`, `ayni_perdon.wav`, `venganza.wav`, `illa_brillo.wav`, `titulo_golpe.wav` | `AyniJudgment.cs` / `IllaTalismanSystem.cs` / `AyniBossIntro.cs` | Síntesis matemática en Python (Propio) |
+| **Ambiente e Interfaz** | `amb_viento.wav`, `amb_fuego.wav`, `amb_lluvia.wav`, `prologo_quena.wav`, `ui_mover.wav`, `ui_confirmar.wav` | `AyniLevelAmbience.cs` / `AyniPrologue.cs` / `MenuButtonFeedback.cs` | Síntesis matemática en Python (Propio) |
+| **Gritos de Esfuerzo y Dolor** | `esfuerzo_yari_1..4.wav`, `dolor_yari_1..3.wav`, `dolor_rival_1..4.wav` | [`generar_esfuerzos.py`](Herramientas/Audio/generar_esfuerzos.py) | Síntesis formántica propia; desactivados por defecto (`GruntsEnabled = false`) |
+| **Música del Nivel 1** | `musica_nivel1_exploracion.mp3`, `musica_nivel1_combate.mp3`, `musica_amaru.mp3` | `AyniLevelMusic.cs` / [`analizar_musica.py`](Herramientas/Audio/analizar_musica.py) | **Suno** (plan gratuito de Benn Julius — uso académico no comercial) |
+| **Voces de Subtítulos** | `Assets/Resources/AyniVoces/v_<hash>.ogg` (`96` clips) | `AyniVoice.cs` / [`generar_voces.py`](Herramientas/Audio/generar_voces.py) | **Piper TTS** (MIT): `es-carlfm-x-low` (**Dominio Público**) y `es-mls_10246-low` (**CC BY 4.0** acreditado en créditos/docs) |
 
 ---
 
@@ -94,24 +99,17 @@ Generados mediante [`Herramientas/Audio/generar_sfx.py`](Herramientas/Audio/gene
 
 | Activo / Recurso UI | Ruta Real en el Repositorio | Origen / Autoría | Licencia aplicable |
 | :--- | :--- | :--- | :--- |
-| **Fondo Panorámico del Menú** | `Assets/MianMenu/fondo.jpg` | Ilustración panorámica de ciudadela y cordillera andina al amanecer generada con IA (Google Gemini, integrada en `52fb1ce` por `@JuniorEspiritu`) | Generación asistida por IA del equipo (sin reclamo de terceros; pendiente confirmar si se mantiene o sustituye por captura en motor) |
-| **Fuente UI `JosefinSans-SemiBold SDF`** | `Assets/TextMesh Pro/Resources/Fonts & Materials/JosefinSans-SemiBold SDF.asset` | Familia tipográfica **Josefin Sans**, diseñada por **Santiago Orozco** (*Typemade* / Google Fonts: `https://fonts.google.com/specimen/Josefin+Sans`) | **SIL Open Font License 1.1 (OFL)** — Uso comercial y académico libre |
+| **Fondo Panorámico del Menú** | `Assets/MianMenu/fondo.jpg` | Ilustración panorámica de ciudadela y cordillera andina al amanecer generada con IA (Google Gemini, integrada en `52fb1ce` por `@JuniorEspiritu`) | Generación asistida por IA del equipo (uso académico; pendiente captura in-engine si se distribuye comercialmente) |
+| **Fuente UI `JosefinSans-SemiBold SDF`** | `Assets/TextMesh Pro/Resources/Fonts & Materials/JosefinSans-SemiBold SDF.asset` | Familia tipográfica **Josefin Sans**, diseñada por **Santiago Orozco** (*Typemade* / Google Fonts) | **SIL Open Font License 1.1 (OFL)** — Uso comercial y académico libre |
 | **Fuente Base `LiberationSans`** | `Assets/TextMesh Pro/Fonts/LiberationSans.ttf` | Familia **Liberation Fonts** (*Red Hat, Inc.*, incluida en TMP Essential Resources) | **SIL Open Font License 1.1 (OFL)** — Texto íntegro en [`LiberationSans - OFL.txt`](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt) |
 | **Sprites de Ejemplo TMP (`EmojiOne`)** | `Assets/TextMesh Pro/Sprites/EmojiOne.png` | Paquete por defecto de TextMesh Pro (*EmojiOne Attribution.txt*, no mostrado en HUD de juego) | **CC-BY 4.0** (atribución incluida en `EmojiOne Attribution.txt`) |
 
 ---
 
-## 📋 6. ESPECIFICACIÓN DE RECURSOS PENDIENTES PARA PRÓXIMAS ITERACIONES
+## 📋 6. ESPECIFICACIÓN DE RECURSOS PENDIENTES PARA DISTRIBUCIÓN COMERCIAL
 
-Habiéndose completado en `083d2e0` la integración del modelo 3D riggeado y caminata del **General Sayri** (`GeneralSayri_Rigged.fbx`), quedan priorizados los siguientes recursos:
-
-1. **Documentación de procedencia de la fauna:**
-   - **Acción:** adjuntar las condiciones de exportación del puma generado en Tripo y confirmar autor, fuente y licencia de `Llama.obj`.
-2. **Voces y Exclamaciones Marciales (`voz_yari_ataque_1..3.wav`, `voz_yari_dolor_1..2.wav`, `voz_amaru_fase2.wav`):**
-   - **Formato requerido:** `.wav` mono a `44,100 Hz`, normalizados a `-3 dBFS`, colocados en `Assets/Resources/AyniAudio/` para ser invocados mediante `AyniAudio.Play()`.
-   - **Fuentes CC0 recomendadas:** Grabación propia con el guion en Quechua de [`NARRATIVA_Y_CULTURA_ANDINA.md`](NARRATIVA_Y_CULTURA_ANDINA.md) o Freesound.org bajo *CC0 1.0 Universal*.
-3. **Barreras Físicas de Cierre Temporal en Kanchas (`AyniEncounterSite`):**
-   - **Diseño:** Trancas de troncos de queñual o portones de cuerda que se levantan al dispararse `OnPlayerEntered` y descienden al emitirse `OnCleared` en cada una de las 4 kanchas.
+1. **Trazabilidad documental para distribución comercial:** Adjuntar en el repositorio el comprobante de términos de exportación de Tripo para `Puma_Tripo.fbx`, acreditar licencia abierta de `Llama.obj` (o retirarla al estar reemplazada en escena por la fauna propia), acreditar formalmente el dataset **Multilingual LibriSpeech (CC BY 4.0)** en la pantalla de créditos del juego para la voz femenina de Piper, y reemplazar las 3 pistas de Suno (plan gratuito) por música bajo licencia comercial.
+2. **Niveles 2 al 5 (Producción 3D futura):** Generar e integrar los modelos riggeados de los jefes restantes (*Túpac*, *Apo Rumi* y *Mama Churi*) tomando como plantilla el flujo validado de [`AyniAmaruSetup.cs`](Assets/Editor/AyniAmaruSetup.cs) y [`AyniYariAgedSetup.cs`](Assets/Editor/AyniYariAgedSetup.cs).
 
 ---
-*Catálogo de Recursos Multimedia y Auditoría de Licencias — Proyecto Ayni: El Retorno del Guardián.*
+*Catálogo de Recursos Multimedia y Auditoría de Licencias — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
