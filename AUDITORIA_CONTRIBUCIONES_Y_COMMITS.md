@@ -44,3 +44,41 @@ Hasta el cierre de sincronización documental `4c88a31`, la rama `main` acumula 
 | **`v0.15.0` – `v0.16.0`** | Sin tag aún (`fe9ce59`, `556d52a`) | 21–22 nov 2026 | `Brayan09r` | `78` ➔ `88` voces sintéticas Piper (`AyniVoice` por hash FNV-1a), respuestas de Yari, *ducking* musical al `55%` y `4` quipus secretos sobre **Killa**. |
 | **`v0.17.0` – `v0.18.1`** | Sin tag aún (`31641f2`..`1fe766c`) | 22–28 nov 2026 | `Brayan09r` | Cámara bajo techo (`ThirdPersonSifuCamera`), turnos escalonados (`0.70–1.15 s`, `+0.42 s`), `11` clips de ataque, ráfagas de `4` dardos, `8` obstáculos variados, *Selva Quemada* (`450`+`75` troncos), corral de llamas (`K1`), `6` ofrendas (`96` voces) y rendición de rivales. |
 | **`feat/video-pitch`** | Rama remota `origin/feat/video-pitch` (`6828933`, `65bd9e4`) | 24 nov 2026 | `RagnarLoth21` | Grabación con `AudioRenderer` en `AyniTrailerRunner`, `6` tomas de feria y ensamblador Python `placas_pitch.py` / `montar_pitch.py` con modelo de negocio **ODS 15**. |
+
+---
+
+## 🧩 4. TRAZABILIDAD POR SUBSISTEMA TÉCNICO Y DOCUMENTAL
+
+El mapeo entre subsistemas en producción (`83` scripts runtime + `41` de editor + `6` shaders URP + Python) y la documentación especializada queda consolidado en la matriz siguiente:
+
+| Subsistema | Scripts / Activos Clave | Documentación Principal | Responsables Históricos Verificados |
+| :--- | :--- | :--- | :--- |
+| **Menú Principal y Opciones** | `MainMenu.unity`, `MenuController`, `MainMenuPanels`, `MenuButtonFeedback` | [`ARQUITECTURA_TECNICA.md`](ARQUITECTURA_TECNICA.md) · [`PLAN_DE_PRUEBAS_QA.md`](PLAN_DE_PRUEBAS_QA.md) | `JuniorEspiritu` · Documentado por `Antonnyy` |
+| **Combate, Turnos y Postura** | `YariCombatController`, `EnemyController`, `StructureSystem`, `AndeanCombatStanceModifier`, `AmaruHunter` | [`GDD_AYNI.md`](GDD_AYNI.md) · [`NIVEL_1_PROLOGO_Y_JUGABILIDAD.md`](NIVEL_1_PROLOGO_Y_JUGABILIDAD.md) · [`ARQUITECTURA_TECNICA.md`](ARQUITECTURA_TECNICA.md) | `RagnarLoth21` / `Brayan09r` |
+| **Locomoción, Parkour y Cámara** | `YariTraversal`, `FootIK`, `ThirdPersonSifuCamera`, `AyniAnimationForge` | [`CONTROLES.md`](CONTROLES.md) · [`PLAN_DE_PRUEBAS_QA.md`](PLAN_DE_PRUEBAS_QA.md) | `RagnarLoth21` / `Brayan09r` |
+| **Envejecimiento 3D e Illa** | `IllaTalismanSystem`, `AyniAgingSystem`, `AyniDeathAging`, `Yari_Aged_Rigged.fbx` | [`PLAN_DE_PRUEBAS_QA.md`](PLAN_DE_PRUEBAS_QA.md) · [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) | `RagnarLoth21` (sistema/UI) · `Brayan09r` (modelo 3D PBR y cambio >35 años) |
+| **Misiones Ayni (`K1`–`K4`) y Narrativa** | `AyniQuipuChase`, `AyniLlamaCorral`, `AyniWeaversFire`, `AyniTamboCaptain`, `AyniApacheta`, `AyniCaptiveCages`, `AyniFreedAllies`, `AyniAmaruQuipus`, `AyniOfferings`, `AyniHunterStalker` | [`MISIONES_Y_RECOMPENSAS_NIVEL_1.md`](MISIONES_Y_RECOMPENSAS_NIVEL_1.md) · [`NARRATIVA_Y_CULTURA_ANDINA.md`](NARRATIVA_Y_CULTURA_ANDINA.md) | `Brayan09r` |
+| **Entorno, Aldea, Obstáculos y Selva Quemada** | `AyniVillageBuilder`, `AyniVillageObstacles` (`O1`–`O8`), `AyniBurntForest`, `AyniLevelBounds`, `6` shaders URP | [`ALDEA_INCA.md`](ALDEA_INCA.md) · [`ENTORNO_ACANTILADOS.md`](ENTORNO_ACANTILADOS.md) | `Brayan09r` · `RagnarLoth21` (`AyniLevelBounds`) · `JuniorEspiritu` (`O1`) |
+| **Iluminación y Atmósfera Reactiva** | `AyniDynamicLighting`, `AyniFireLight`, `AyniRayosSol.shader`, `Atmosfera/` (`5` scripts), `AyniVisualPolish` | [`ILUMINACION_ANDINA.md`](ILUMINACION_ANDINA.md) | `Jhosue2330` · `Brayan09r` (`AyniVisualPolish`) |
+| **Fauna Andina Viva (`39` procedurales + 3D + Pumas)** | `World/Fauna/` (`9` scripts), `PumaTerritory`, `Puma_Tripo.fbx`, `Assets/Resources/Fauna/`, `AyniFauna3DSetup`, `AyniFaunaSetup` | [`FAUNA_ANDINA.md`](FAUNA_ANDINA.md) · [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) | `Jhosue2330` · `JuniorEspiritu` (`Puma_Tripo`) · `Brayan09r` (fauna 3D riggeada) |
+| **Audio Python, Música Suno y `96` Voces Piper** | `generar_sfx.py`, `generar_esfuerzos.py`, `generar_voces.py`, `AyniVoice`, `AyniLevelMusic`, `3` MP3 Suno | [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) · [`NARRATIVA_Y_CULTURA_ANDINA.md`](NARRATIVA_Y_CULTURA_ANDINA.md) | `RagnarLoth21` / `BennJulius` · `Brayan09r` (`AyniVoice`, `voces_guion.txt`, esfuerzos) |
+| **Tráiler, Video Pitch y Modelo de Negocio** | `AyniTrailerRunner`, `Trailer/montaje/`, `Herramientas/Video/` (`origin/feat/video-pitch`) | [`SISTEMA_VIDEO_PITCH_Y_TRAILER.md`](SISTEMA_VIDEO_PITCH_Y_TRAILER.md) | `Brayan09r` (`AyniTrailer` base) · `RagnarLoth21` (`AudioRenderer`, `placas_pitch.py`, `montar_pitch.py`) |
+| **Documentación Integral, QA y Licencias** | `9` documentos maestros/técnicos + `2` informes de auditoría y pitch | [`DOCUMENTACION_INTEGRAL_AYNI.md`](DOCUMENTACION_INTEGRAL_AYNI.md) · [`README.md`](README.md) | `Antonnyy` |
+
+---
+
+## 📋 5. BRECHAS DETECTADAS Y PENDIENTES DE CIERRE DEL REPOSITORIO
+
+Al cruzar `origin/main` (`4c88a31`), las ramas remotas y [`MISIONES_Y_RECOMPENSAS_NIVEL_1.md`](MISIONES_Y_RECOMPENSAS_NIVEL_1.md#L222-L229), quedan registrados los siguientes puntos de continuidad técnica para los próximos hitos del proyecto:
+
+1. **Integración de `origin/feat/video-pitch` (`6828933` y `65bd9e4`):** Pendiente de fusión en `main` para habilitar de forma estándar en la rama principal la grabación con `AudioRenderer` y los generadores Python de feria (`Herramientas/Video/`). Al hacerlo, conviene actualizar las cifras de la placa `70_tecnologia` (`v0.10.0` ➔ `v0.18.1` con `288+` commits) y los enlaces a `Trailer/tomas`.
+2. **Etiquetado Git pendiente (`v0.11.0` a `v0.18.1`):** Conforme a [`CHANGELOG.md`](CHANGELOG.md#L9), los tags formales en Git llegan hasta `v0.10.0`; conviene emitir los tags anotados correspondientes al cierre de las versiones `v0.11.0`–`v0.18.1` (y futuras `v0.19.0+`) en `main`.
+3. **Balance y cierre jugable abierto en Nivel 1 (`MISIONES_Y_RECOMPENSAS_NIVEL_1.md` §11):**
+   - **Casa de las tejedoras (`AyniWeaversFire`):** Evaluar en prueba manual el límite de `55 s` frente a la oleada de Saqueadores, pausando el progreso de `V` / `LT` al recibir impacto en lugar de recortar el avance al `50%`.
+   - **Acceso al puente colgante:** Decidir si `AyniBossIntro` permanece desbloqueado por cercanía o exige liberar previamente la *Portada del Cazador* (`K4`).
+   - **Prólogo nocturno:** Incorporar el modelo visible de Sayri en el impacto inicial fuera de cuadro.
+4. **Higiene de ramas integradas y licencias comerciales:** Existen `14` ramas `feat/*` y `fix/*` históricas ya integradas en `main` (`feat/fauna-andina`, `feat/iluminacion-andina`, `feat/game-feel`, `feat/feria-integracion`, etc.) listas para archivarse tras validar su estado; asimismo, antes de distribución en Steam/itch.io deben regularizarse las pistas musicales gratuitas de Suno, la procedencia de `Llama.obj` y el crédito **CC BY 4.0** de *Multilingual LibriSpeech* dentro del menú de créditos.
+
+---
+*Auditoría de Contribuciones y Trazabilidad Git — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
+
