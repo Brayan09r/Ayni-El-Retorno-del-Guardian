@@ -25,46 +25,37 @@ Distancia a la plaza siguiendo el camino: inicio 630 m · K1 495 · K2 378 · K3
 
 ## Obstáculos del camino
 
-Ocho, entre el inicio y la Portada del Cazador. Son lo que dejó Amaru a su paso: bosque quemado, derrumbes y barricadas de su gente.
-Cada uno se supera con algo que Yari ya sabe hacer.
+Ocho obstáculos distintos entre el inicio y la Portada del Cazador (`v0.17.0` diversificó las piezas en [`Assets/Editor/AyniVillageObstacles.cs`](Assets/Editor/AyniVillageObstacles.cs) para evitar repetir peñascos y cercas). Representan los restos de la quema del bosque, derrumbes, cargas volcadas y barricadas dejadas por la gente de Amaru:
 
-| # | A cuánto de la plaza | Tipo | Cómo se pasa |
+| # | A cuánto de la plaza | Tipo (`ObstacleKind`) | Cómo se pasa |
 | --- | --- | --- | --- |
-| O1 | 592 m | Tronco quemado caído | Saltándolo con `A` / `Espacio` (en carrera o en parado) |
-| O2 | 550 m | Derrumbe de peñascos | Serpenteando: tres hileras con el paso alternado |
-| O3 | 450 m | Empalizada doble | En ese: se entra por un lado y se sale por el contrario |
-| O4 | 420 m | Dos troncos seguidos | Saltando los dos (comprobado en carrera: sigue corriendo entre uno y otro) |
-| O5 | 335 m | Muro de pirca a medio caer | Saltándolo (no pasa de 1,25 m, así que todo él se salta) |
-| O6 | 312 m | Derrumbe de peñascos | Serpenteando |
-| O7 | 205 m | Empalizada doble | En ese |
-| O8 | 168 m | Dos troncos seguidos | Saltando los dos |
+| O1 | 592 m | Tronco quemado caído (`Tronco`) | Saltándolo con `A` / `Espacio` (también en salto automático al correr directo contra él) |
+| O2 | 550 m | Carreta volcada (`CarretaVolcada`) | Rodeando los restos y cántaros de la calzada o saltando la viga baja |
+| O3 | 450 m | Trinchera de cazador (`TrincheraCazador`) | Cruzando por los flancos alternos de la barricada |
+| O4 | 420 m | Portada en ruina (`PortadaRuina`) | Sorteando las jambas derrumbadas y el dintel caído |
+| O5 | 335 m | Muro de pirca a medio caer (`MuroCaido`) | Saltándolo (no pasa de `1.25 m`, así que todo el tramo es saltable) |
+| O6 | 312 m | Derrumbe de peñascos (`Derrumbe`) | Serpenteando entre tres hileras de paso alternado |
+| O7 | 205 m | Pila de vigas (`PilaVigas`) | Saltando los maderos bajos (`Traverse_Vault`) |
+| O8 | 168 m | Empalizada doble (`Empalizada`) | En ese: se entra por un lado y se sale por el contrario |
 
-- Están en `Editor/AyniVillageObstacles.cs` (tabla `Obstacles`: tipo, posición sobre el camino, sentido de la marcha). Se construyen y se
-  borran con la aldea, y cuelgan de `Aldea_Inca/Obstaculos`.
-- A cada lado, una hilera de peñascos sube 10 m por el talud. No es un muro infinito: quien dé un rodeo largo por el cerro los evita.
-- Al construir la aldea se comprueban solos con la física (`Ayni > Entorno > Comprobar Obstáculos del Camino`): se busca el camino más
-  corto **a pie** de un lado a otro. Troncos y muro no deben tener ninguno (hay que saltar); derrumbes y empalizadas deben tener uno,
-  más largo que ir recto (ahora 31 y 29 m, frente a 20).
-- Desde la v0.8.0 no hay salto libre (como en Sifu): `A` / `Espacio` salta lo que hay delante apoyando la mano (de 0,3 a 1,3 m) o trepa
-  cornisas (de 1,3 a 2,4 m). Ver `YariTraversal`. Los troncos asoman 0,6 m; el muro, de 0,5 a 1,25 m: todo se salta.
+- Están en `Editor/AyniVillageObstacles.cs` (`RoadHalf = 7 m`, `FlankEnd = 17 m`). Se construyen y se borran con la aldea, y cuelgan de `Aldea_Inca/Obstaculos`.
+- A cada lado, una hilera de peñascos sube `10 m` por el talud. Para evitar rodeos hacia el vacío fuera de la ruta, `AyniLevelBounds` delimita un pasillo de `17` tramos del inicio al puente (si Yari empuja el borde `1.5 s`, el puma más cercano acude a cortarle el paso).
+- Al construir la aldea se comprueban solos con la física (`Ayni > Entorno > Comprobar Obstáculos del Camino`): troncos, muros y vigas exigen salto o trepada; derrumbes y empalizadas conservan un recorrido serpenteante continuo.
+- Desde `v0.10.0`, además del salto contextual manual (`A` / `Espacio`), **corriendo directo contra un obstáculo bajo Yari lo salta automáticamente** sin perder impulso (`YariTraversal`); trepar cornisas de `1.3–2.4 m` sigue requiriendo el botón.
+- El empedrado de calzada y patios en `AyniTerrenoAndino.shader` se calibró a `0.60 m` por losa (`SetPaveSize 0.6`).
 
-### Los árboles quemados renacen con el perdón
+### Los árboles quemados y la Selva Quemada del Antisuyo
 
-Junto a cada obstáculo hay 7 árboles quemados en pie, y los troncos que cruzan el camino son árboles caídos: 56 en pie y 5 caídos
-en total. Cada uno lleva una marca `AyniBurntTree` (objetos `ArbolQuemado_n` y `ArbolCaido_n`, hijos del obstáculo) con los puntos
-por donde rebrota. Si Yari perdona a Amaru, la ola de vida del queñual (`AyniReforestation`) sale de la plaza y recorre todo el
-camino en unos 10 s, durante la escena final:
+Además de los árboles calcinados inmediatos a los ocho obstáculos (`AyniBurntTree`), desde la `v0.17.0` la herramienta [`Assets/Editor/AyniBurntForest.cs`](Assets/Editor/AyniBurntForest.cs) (*Ayni > Entorno > Construir Selva Quemada*) puebla las laderas a ambos lados del Qhapaq Ñan entre **`14 m` y `60 m` del eje del camino** (excluyendo los patios en un radio de `30 m` y taludes mayores a `36°`) con **centenares de troncos calcinados en pie y tumbados** combinados en celdas de `40 m` dentro de `Selva_Mallas.asset`, acompañados de columnas de humo.
 
-- La madera quemada recupera el color de la corteza viva.
-- En la punta de cada árbol en pie sale una copa nueva, y varas con hojas en sus ramas rotas y a lo largo del tronco. Al pie vuelve
-  el ichu y, a veces, una cantuta.
-- Los troncos caídos rebrotan (varas hacia arriba desde los muñones y la corteza). **Siguen cruzados en el camino**: hay que
-  saltarlos igual. Lo que brota no tiene colisión.
-- Con la venganza no pasa nada: siguen quemados.
+Si Yari perdona a Amaru en el Juicio Ayni, la ola de vida del queñual (`AyniReforestation` y `AyniReforestationRevival`) recorre el valle y activa todos los nodos `AyniBurntTree`:
 
-Las marcas se ponen solas al construir la aldea. Sobre una aldea ya construida, sin tocar nada más:
-`Ayni > Entorno > Marcar Árboles Quemados del Camino`. Un árbol quemado nuevo (de otra herramienta o puesto a mano) renace también
-si se le añade el componente `AyniBurntTree` con sus puntos de rebrote.
+- La madera carbonizada recupera el color de la corteza viva en todos los troncos (cercanos y lejanos).
+- En los obstáculos y en los árboles cercanos al camino (`< 32 m`), brotan copas nuevas, varas con hojas en ramas rotas, matas de ichu y flores de cantuta; los más lejanos recuperan el color vivo sin añadir sobrecarga geométrica.
+- Los troncos caídos de los obstáculos rebrotan con hojas sobre la corteza pero conservan su colisión en la calzada.
+- En el camino de la Venganza (*OcasoVenganza*), todo el bosque permanece calcinado y cae ceniza sobre la quebrada.
+
+Las marcas se ponen solas al construir la aldea y la selva quemada. Sobre una aldea construida manualmente también se puede invocar `Ayni > Entorno > Marcar Árboles Quemados del Camino`.
 
 ## Cómo está hecho
 
@@ -168,16 +159,13 @@ call Ayni.Editor.AyniVillageBuilder.ShotLocal K4 0 1.7 -4 0 2.4 13 62 nombre   f
 
 ## Comprobado
 
-- Prólogo completo: Yari despierta en el nuevo inicio y la presentación de Amaru sigue funcionando.
-- Corriendo por el eje del camino se atraviesan los cuatro conjuntos por sus dos portadas, y cada uno detecta la entrada de Yari.
-- Con la ruta larga: sin saltar, el tronco detiene a Yari; saltando en carrera lo pasa, y el muro se salta en parado.
-- Yari entra y sale de las casas caminando (probado en una casa de cada conjunto y en la kallanka) y sube a sus plataformas.
-- Dentro de un cuarto la cámara se acerca a Yari en vez de atravesar muros o techo.
+- Prólogo completo: Yari despierta en el inicio del camino y la presentación de Amaru en el estribo del puente (`AyniBossIntro`) se dispara al acercarse a `26 m`.
+- Recorrido continuo: los cuatro conjuntos cuentan ya con sus arquetipos asignados (`Rastreador`, `Saqueador`, `Guardia`, `Cazador de Élite`), rutinas ambientales previas (`AyniRivalAmbient`), segunda oleada, patrullas en carretera (`AyniRoadPatrols`) y límites navegables (`AyniLevelBounds`).
+- Obstáculos y selva quemada: Yari salta los obstáculos bajos en carrera automáticamente o manualmente (`YariTraversal`) y la ola del queñual reverdece los troncos calcinados junto a los 61 árboles de los obstáculos.
+- Cámara bajo techo y muros (`ThirdPersonSifuCamera`): en interiores cambia al encuadre sobre el hombro sin atravesar muros ni terreno.
 
 ## Pendiente / ideas
 
-- Los rivales de cada conjunto (los desarrolla Brayan; los integra Antigravity con los pasos de arriba).
-- Cerrar la salida hasta derrotar a los rivales (hay eventos para hacerlo, no está montado).
-- Vegetación, antorchas y gente del pueblo; el patio es el propio terreno.
-- Los techos cónicos de colcas y torreones y los aleros no frenan la cámara.
-- El mapa es abierto: se puede rodear un conjunto por fuera en vez de cruzarlo.
+- Evaluar en prueba manual el tiempo de rescate en la casa en llamas de `K2` (`55 s` ante refuerzos de Saqueadores) o si los golpes deben pausar el progreso en lugar de reducirlo a la mitad.
+- Decidir si el acceso al puente queda cerrado mientras permanezca la Portada del Cazador (`K4`) sin despejar.
+- Cerrar físicamente con trancas las salidas de las kanchas mediante los eventos `OnPlayerEntered` y `OnCleared` si se desea impedir omitir salas.
