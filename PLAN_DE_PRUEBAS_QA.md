@@ -1,39 +1,41 @@
 # 🧪 PLAN DE PRUEBAS DE CALIDAD (QA) Y MATRICES DE BALANCEO
-# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.8.0`)
+# 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.18.1`)
 
 > **Documento de Aseguramiento de Calidad (QA), Balanceo Matemático y Verificación Funcional**  
-> **Motor:** Unity 6 (`6000.3.23f1`) · **Herramientas de Sondeo:** `AyniPlaytestProbe`, `AyniLocomotionProbe`, `AyniAgentBridge`
+> **Motor:** Unity 6 (`6000.3.23f1`) · **Herramientas de Sondeo:** `AyniPlaytestProbe`, `AyniLocomotionProbe`, `AyniObjectivesProbe`, `AyniFaunaProbe`, `AyniAgentBridge`
 
 ---
 
 ## 📌 1. OBJETIVO Y ALCANCE DEL PLAN DE PRUEBAS
 
-El presente documento establece el protocolo de aseguramiento de calidad (QA), las matrices de balanceo matemático y los casos de prueba funcionales aplicados al videojuego **AYNI: El Retorno del Guardián (`v0.8.0`)**. Su objetivo es verificar la estabilidad técnica, la precisión del sistema de combate marcial **Rumi Maki**, la fluidez del parkour contextual (`YariTraversal`), el sistema de iluminación dinámica andina (`AyniDynamicLighting`), la ausencia de deformaciones esqueléticas en animaciones procedurales y el correcto funcionamiento del recorrido completo del Nivel 1 tanto en compilación de escritorio como en navegador web (**WebGL / Unity Play**).
+El presente documento establece el protocolo de aseguramiento de calidad (QA), las matrices de balanceo matemático y los casos de prueba funcionales aplicados al videojuego **AYNI: El Retorno del Guardián (`v0.18.1`)**. Su objetivo es verificar la estabilidad técnica, la precisión del sistema de combate marcial **Rumi Maki** (turnos grupales, combos variados, cancelaciones), la fluidez de cámara y parkour (`YariTraversal`, auto-salto en carrera), el sistema de iluminación y atmósfera reactiva andina (`AyniDynamicLighting`, `AyniAtmosphereRuntime`), la transición física de envejecimiento (`Yari_Aged_Rigged.fbx`), la fauna andina viva, las misiones del camino y la reproducción fiel de música Suno y 96 voces Piper tanto en PC como en **WebGL / Unity Play**.
 
 ---
 
 ## ⚖️ 2. MATRICES DE BALANCEO MATEMÁTICO
 
-### 2.1. Curva de Envejecimiento del Talismán Sagrado "Illa" ([`IllaTalismanSystem.cs`](Assets/Scripts/Core/IllaTalismanSystem.cs))
+### 2.1. Curva de Envejecimiento, Protección y Rejuvenecimiento de la "Illa" ([`IllaTalismanSystem.cs`](Assets/Scripts/Core/IllaTalismanSystem.cs) y [`AyniAgingSystem.cs`](Assets/Scripts/Player/AyniAgingSystem.cs))
 
-El personaje principal (**Yari**) inicia la partida con **20 años** y una edad límite de **75 años**. Cada derrota incrementa el contador consecutivo de muertes (`deathCounter++`) y suma `CurrentAge += deathCounter` años a su edad actual. Perdonar a un rival o jefe mediante el **Juicio Ayni** invoca `DecreaseDeathCounter()`, reduciendo en `1` el contador acumulado.
+El personaje principal (**Yari**) inicia la partida con **20 años** y una edad límite de **75 años**. Cada derrota incrementa `deathCounter++` y suma `CurrentAge += deathCounter` años (animados con golpes de tambor en [`AyniDeathAging`](Assets/Scripts/UI/AyniDeathAging.cs) durante `2.9 s`), salvo que conserve protección del Apu (`ProtectedFalls > 0`, obtenida en la **Apacheta**, donde la Illa resucita sin sumar años ni aumentar `deathCounter`). Adicionalmente:
+- **Envejecimiento Visual 3D (`AyniAgingSystem`):** Al superar los **35 años** (`age > 35`), Yari cambia automáticamente de `Visual_Yari_3D` a `Visual_Yari_Aged_3D` (`Yari_Aged_Rigged.fbx`, +10 años de desgaste visual).
+- **Rejuvenecimiento (`Rejuvenate`) y Purificación:** Perdonar mediante **Juicio Ayni** invoca `DecreaseDeathCounter()`; liberar a las vicuñas de `K4` devuelve **2 años** (`CurrentAge` nunca baja de 20) y cada **3 ofrendas** consagradas a la Pachamama devuelven **1 año** adicional.
 
-| Etapa Vital (`AgeStage`) | Rango de Edad | Multiplicador de Daño | Multiplicador de Velocidad | Multiplicador de Salud Máxima | Salud Efectiva (Base 100 HP) | Velocidad Carrera (Base 3.6 m/s) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Juventud (`Youth`)** | 20 – 35 años | `1.00×` | `1.15×` (+15%) | `1.00×` (100%) | **100 HP** | **4.14 m/s** |
-| **Madurez (`Prime`)** | 36 – 55 años | `1.25×` (+25%) | `1.00×` (Base) | `0.85×` (-15%) | **85 HP** | **3.60 m/s** |
-| **Maestro Anciano (`Elder`)** | 56 – 75 años | `1.60×` (+60%) | `0.85×` (-15%) | `0.60×` (-40%) | **60 HP** | **3.06 m/s** |
+| Etapa Vital (`AgeStage`) | Rango de Edad | Modelo 3D Activo (`AyniAgingSystem`) | Multiplicador de Daño | Multiplicador de Velocidad | Multiplicador de Salud Máxima | Salud Efectiva (Base 100 HP) | Velocidad Carrera (Base 3.6 m/s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Juventud (`Youth`)** | 20 – 35 años | `Visual_Yari_3D` | `1.00×` | `1.15×` (+15%) | `1.00×` (100%) | **100 HP** | **4.14 m/s** |
+| **Madurez (`Prime`)** | 36 – 55 años | `Visual_Yari_Aged_3D` | `1.25×` (+25%) | `1.00×` (Base) | `0.85×` (-15%) | **85 HP** | **3.60 m/s** |
+| **Maestro Anciano (`Elder`)** | 56 – 75 años | `Visual_Yari_Aged_3D` | `1.60×` (+60%) | `0.85×` (-15%) | `0.60×` (-40%) | **60 HP** | **3.06 m/s** |
 
-#### Progresión Acumulada de Edad por Muertes Consecutivas (Sin Purificación Ayni)
+#### Progresión Acumulada de Edad por Muertes Consecutivas (Sin Purificación Ayni ni Bendición del Apu)
 | N° de Muerte Consecutiva | Valor de `deathCounter` | Años Perdidos en esa Caída | Edad Resultante de Yari | Etapa Vital Activa |
 | :---: | :---: | :---: | :---: | :--- |
-| Inicio | `0` | `0` | **20 años** | `Youth` |
+| Inicio | `0` | `0` | **20 años** | `Youth` (`Visual_Yari_3D`) |
 | 1ª Muerte | `1` | `+1` | **21 años** | `Youth` |
 | 2ª Muerte | `2` | `+2` | **23 años** | `Youth` |
 | 3ª Muerte | `3` | `+3` | **26 años** | `Youth` |
 | 4ª Muerte | `4` | `+4` | **30 años** | `Youth` |
 | 5ª Muerte | `5` | `+5` | **35 años** | `Youth` |
-| 6ª Muerte | `6` | `+6` | **41 años** | `Prime` (Cambio de etapa) |
+| 6ª Muerte | `6` | `+6` | **41 años** | `Prime` (Cambia a `Visual_Yari_Aged_3D`) |
 | 7ª Muerte | `7` | `+7` | **48 años** | `Prime` |
 | 8ª Muerte | `8` | `+8` | **56 años** | `Elder` (Cambio de etapa) |
 | 9ª Muerte | `9` | `+9` | **65 años** | `Elder` |
@@ -41,7 +43,7 @@ El personaje principal (**Yari**) inicia la partida con **20 años** y una edad 
 
 ---
 
-### 2.2. Parámetros de Combate, Defensa y Estructura ([`YariCombatController.cs`](Assets/Scripts/Player/YariCombatController.cs) y [`StructureSystem.cs`](Assets/Scripts/Combat/StructureSystem.cs))
+### 2.2. Parámetros de Combate, Defensa y Turnos de IA ([`YariCombatController.cs`](Assets/Scripts/Player/YariCombatController.cs) y [`StructureSystem.cs`](Assets/Scripts/Combat/StructureSystem.cs))
 
 | Parámetro Técnico | Valor en Código | Comportamiento y Regla de Negocio |
 | :--- | :---: | :--- |
@@ -49,30 +51,31 @@ El personaje principal (**Yari**) inicia la partida con **20 años** y una edad 
 | **Daño Base Ataque Pesado** | `35.0` HP | Golpes de ruptura (codazo, uppercut, cabezazo, patada frontal, empujón a `1.2×`). |
 | **Cancelación de Cola de Golpe** | Post-impacto | Al terminar la ventana de impacto, pulsar Guardia o mover el stick cancela la cola de recuperación del clip. |
 | **Ventana de Desvío (*Parry*)** | `0.22 s` | Si se activa Guardia dentro de `0.22 s` antes del golpe, anula el daño e inflige `35` de postura al rival. |
-| **Ventana Esquiva (*Duck / Jump*)** | `0.45 s` | Invulnerabilidad en el sitio ante ataques altos (`Duck`) o barridos bajos (`Jump`). |
+| **Ventana Esquiva (*Duck / Jump*)** | `0.45 s` | Invulnerabilidad en el sitio ante ataques altos (`Duck`) o barridos bajos (`Jump` / trampas de lazo). |
 | **Ventana Balanceo (*Sway L/R*)** | `0.36 s` | Invulnerabilidad lateral ante cualquier ataque (incluidos dardos de cerbatana). |
 | **Bono de Contraataque** | `1.60×` (+60%) | Durante `0.80 s` tras una esquiva o *Parry*, el siguiente golpe multiplica por `1.6` su daño a la postura. |
 | **Recuperación de Estructura** | `18.0 pts/s` | Se inicia tras `1.20 s` sin recibir daño en la barra de postura. |
-| **Duración de Postura Rota** | `4.00 s` | Tiempo en estado `Stunned` para rivales comunes (`HoldBroken = true` indefinido en Juicio de Jefe). |
-| **Selección Direccional con Stick** | `6.0 m` / `55°` | Al atacar inclinando el stick/WASD, Yari dirige el golpe al rival dentro de ese cono. |
-| **Patada Hacia Atrás (`Atk_BackKick`)** | `2.6 m` / `>115°` | Si el rival elegido está a la espalda de Yari, lanza una patada trasera sin girarse previamente. |
-| **Inercia de Locomoción (`v0.8.0`)** | `20 m/s²` / `26 m/s²` | Aceleración gradual (`20 m/s²`) y frenada con cambio brusco de dirección (`26 m/s²`). |
+| **Duración de Postura Rota** | `4.00 s` | Estado `Stunned` en rivales comunes (`HoldBroken = true` indefinido en Jefes y Capitán del Tambo). |
+| **Turnos Grupales de IA (`v0.17`–`v0.18.1`)** | `0.70–1.15 s` | `EnemyController.nextGroupAttackAt` escalona ataques entre rivales; tras aturdir a Yari dentro de un combo deja `+0.42 s` (`BeginComboStep`) para reaccionar. |
+| **Selección Direccional y Patada Trasera** | `6.0 m / 55°` · `2.6 m / >115°` | Dirige golpes hacia el rival indicado con stick/WASD o ejecuta `Atk_BackKick` sin girar antes. |
+| **Inercia y Giro Fluido en Curva (`v0.10.0`)** | `20 m/s²` / `26 m/s²` | Acelera y frena con inercia; gira corriendo en curvas sin perder velocidad (frena solo en media vuelta). |
 
 ---
 
-### 2.3. Balanceo de Rivales, Prefab del General Sayri y Fases de Amaru ([`EnemyController.cs`](Assets/Scripts/Enemy/EnemyController.cs), [`AmaruHunter.cs`](Assets/Scripts/Enemy/AmaruHunter.cs) y [`AyniAmaruSetup.cs`](Assets/Editor/AyniAmaruSetup.cs))
+### 2.3. Balanceo de Rivales, Prefab del General Sayri, Capitán y Amaru ([`EnemyController.cs`](Assets/Scripts/Enemy/EnemyController.cs), [`AmaruHunter.cs`](Assets/Scripts/Enemy/AmaruHunter.cs) y [`AyniTamboCaptain.cs`](Assets/Scripts/World/AyniTamboCaptain.cs))
 
-| Entidad / Fase | Salud Máxima (HP) | Estructura Máxima | Daño Base | Cooldown / Cadencia | Velocidad | Mecánicas y Configuración de Prefab |
+| Entidad / Fase | Salud Máxima (HP) | Estructura Máxima | Daño Base | Cooldown / Cadencia | Velocidad | Mecánicas, Combos y Configuración |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Rastreador (`K1`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Aproximación ágil en el Puesto de Chasquis. |
-| **Saqueador (`K2`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Combate cerrado en la Kancha de los Tejedores. |
-| **Guardia del Tambo (`K3`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Defensa de patio en el Tambo del Camino. |
-| **Cazador de Élite (`K4`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Custodio de la Portada del Cazador. |
-| **General Sayri (Prólogo / Prefab Base)** | `250 HP` | `150 pts` | `25 HP` (`30` postura) | `Windup 0.50 s` / `Rec. 0.65 s` | `3.20 m/s` | Malla PBR riggeada de `2.15 m` (`radius = 0.52 m`), `aggroRange = 22 m` y caminata cíclica `Sayri_Walk` sobre el puente colgante (`SetupSayri`). |
-| **Jefe: Amaru (Fase 1)** | `380 HP` | `150 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Combate cuerpo a cuerpo; al vaciar HP dispara `PhaseTransitionRoutine`. |
-| **Jefe: Amaru (Fase 2 · Desatado)** | `460 HP` | `150 pts` | `18 HP` (`×1.2`) | `1.44 s` (`×0.72`) | `3.68 m/s` (`×1.15`) | Aura de brasas, salto atrás de `5.5 m` y ráfagas de **3 dardos envenenados**; abre **Juicio Ayni** al `≤ 40%` HP. |
+| **Rastreador (`K1`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | 5 combos ágiles; uno huye con el quipu en `K1` (`3.1 m/s`, fuga a `60 m` o `30 s`). |
+| **Saqueador (`K2`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | 5 combos pesados con empujón, cabezazo y volea en `K2`. |
+| **Guardia del Tambo (`K3`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Combos de guardia en `K3`; patrullan por parejas el Qhapaq Ñan (`AyniRoadPatrols`). |
+| **Capitán del Tambo (`K3`)** | `240 HP` (`×1.6`) | `150 pts` (`×1.5`) | `17.25 HP` (`×1.15`) | `2.00 s` | `3.20 m/s` | Mini-jefe inmortal (`Unkillable`) con penacho rojo; entra `1 s` tras caer sus guardias y abre mini **Juicio Ayni** (`Perdón`: chicha + 1 Cazador menos; `Venganza`: Champi `+20%` daño vs. Amaru). |
+| **Cazador de Élite (`K4`)** | `150 HP` | `100 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | Custodio de la Portada (`K4`); soporta *Segundo Aliento* (`SecondWinds`) y refuerza a Amaru en Fase 2. |
+| **General Sayri (Prólogo / Prefab Base)** | `250 HP` | `150 pts` | `25 HP` (`30` postura) | `Windup 0.50 s` / `Rec. 0.65 s` | `3.20 m/s` | Malla PBR riggeada de `2.15 m` (`radius = 0.52 m`), `aggroRange = 22 m` y caminata `Sayri_Walk` (`SetupSayri`). |
+| **Jefe: Amaru (Fase 1)** | `380 HP` | `150 pts` | `15 HP` | `2.00 s` | `3.20 m/s` | 5 combos tácticos; patrulla el estribo (`AyniBossIntro`) y al vaciar HP dispara `PhaseTransitionRoutine`. |
+| **Jefe: Amaru (Fase 2 · Desatado)** | `460 HP` | `150 pts` | `18 HP` (`×1.2`) | `1.44 s` (`×0.72`) | `3.68 m/s` (`×1.15`) | Aura de brasas, salto atrás de `5.5 m`, ráfagas de **4 dardos envenenados** (`0.30 s` entre dardos, modulables por Cóndor `+0.35 s`, Chumpi `×0.5` veneno, Quipu y Killa `-40%` postura) + **Juicio Ayni** al `≤ 40%` HP. |
 
-> **Nota de Calibración Espacial de Escena (`SampleScene.unity`):** Se reorganizó la jerarquía de formaciones rocosas del mapa para despejar líneas de visión en combate, se calibró el ángulo y posición inicial de `Main Camera` apuntando directamente a `Yari_Hero` tras el despertar en el Qhapaq Ñan y se depuró por completo el directorio obsoleto `Assets/Tiger/` para evitar colisiones o referencias huérfanas.
+> **Nota de Integridad Espacial y Fauna Guardiana (`SampleScene.unity`):** La escena mantiene jerarquía ordenada de rocas, encuadre calibrado de `Main Camera`, el pasillo de límites `AyniLevelBounds` del inicio al puente y los 8 pumas territoriales `Puma_Tripo.fbx` con respuesta de manada (`PumaTerritory`).
 
 ---
 
@@ -119,18 +122,23 @@ Mediante la herramienta [`AyniLocomotionProbe.MeasureSlide`](Assets/Editor/AyniL
 
 ---
 
-## 🤖 5. PROTOCOLO DE PRUEBAS AUTOMATIZADAS (`AyniAgentBridge`)
+## 🤖 5. PROTOCOLO DE PRUEBAS AUTOMATIZADAS (`AyniAgentBridge` y Sondas de Editor)
 
-El proyecto dispone de un protocolo de verificación reproducible mediante comandos enviados a `UserSettings/AyniAgent/cmd.txt`:
+El proyecto dispone de un protocolo de verificación reproducible mediante comandos enviados a `UserSettings/AyniAgent/cmd.txt`, complementado por sondas dedicadas para combate, envejecimiento 3D, misiones del camino y fauna:
 
 ```text
 refresh
 call Ayni.Editor.AyniStoryMenu.SetPrologue 0
 play
-wait 3
-call Ayni.Core.AyniInput.Simulate Skip 0.3
-call Ayni.Editor.AyniLocomotionProbe.Traversal
-wait 3
+wait 2
+call Ayni.Editor.AyniPlaytestProbe.CloseTutorial
+call Ayni.Editor.AyniPlaytestProbe.TestAgingSwap
+call Ayni.Editor.AyniLocomotionProbe.TraceRun 2
+call Ayni.Editor.AyniFaunaProbe.Watch llama 0 caminar 8 0.25 4 1.2
+call Ayni.Editor.AyniObjectivesProbe.Report
+call Ayni.World.AyniLlamaCorral.TestFree
+call Ayni.World.AyniOfferings.TestTake 1
+call Ayni.World.AyniAmaruQuipus.TestLearnAll
 call Ayni.Editor.AyniPlaytestProbe.PlaceYariNearBoss 3 0
 call Ayni.Editor.AyniPlaytestProbe.HitBoss 400 0
 wait 7
@@ -138,9 +146,11 @@ call Ayni.Editor.AyniPlaytestProbe.HitBoss 300 999
 wait 3
 call Ayni.Core.AyniInput.Simulate Mercy 0.15
 wait 8
-screenshot verificacion_ods15_reforestacion
+screenshot verificacion_ods15_reforestacion 3
 stop
 ```
 
+> **Sondas adicionales disponibles en Play:** `AyniPlaytestProbe.TestResurrectionAging` (ciclo completo de resurrección y cambio a Yari Maduro), `AyniPlaytestProbe.HurtYari`, `AyniPlaytestProbe.ListRivals`, `AyniPlaytestProbe.ListFauna`, `AyniObjectivesProbe.ClearSite <1..4>`, `AyniObjectivesProbe.GoToCage <0..2>`, `AyniTamboCaptain.TestBreak` / `TestResolve`, `AyniApacheta.TestOffer`, `AyniFaunaProbe.GaitSpeed` / `ClipBones`, y `AyniClimateLiveMenu` (menú *Ayni > Iluminación > En Play*).
+
 ---
-*Documento de Aseguramiento de Calidad (QA) — Proyecto Ayni: El Retorno del Guardián (`v0.8.0`).*
+*Documento de Aseguramiento de Calidad (QA) — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
