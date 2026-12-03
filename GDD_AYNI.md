@@ -73,7 +73,14 @@ Inspirado directamente en la precisión táctica de *Sifu* y *Sekiro*:
 - Cada personaje posee dos barras minimalistas en el HUD (`AyniInkaUI`): **Salud (grana)** y **Estructura (oro)**.
 - Bloquear pasivamente absorbe el golpe pero acumula daño en la postura propia; la postura se regenera tras `1.2 s` sin recibir impactos (`18 pts/s`).
 - **Desvío Perfecto (*Parry*):** Activar la guardia dentro de `0.22 s` antes del impacto anula el daño, inflige `35` puntos de postura al agresor y habilita contraataque (`+60%` de daño estructural).
-- **Turnos y Combos Justos (`v0.18.1`):** Los rivales se turnan (`0.70–1.15 s` entre ataques de grupo) y dejan `0.42 s` de reacción tras aturdir a Yari dentro de un combo.
+- **Turnos y Combos Justos (`v0.18.1`):** Los rivales se turnan (`0.70–1.15 s` entre ataques de grupo) y dejan `0.42 s` de reacción tras aturdir a Yari dentro de un combo (`StructureSystem` conserva `brokenDuration = 4 s` o retención indefinida con `HoldBroken` ante jefes).
+
+| Subsistema (`YariCombatController` / `StructureSystem`) | Parámetros Cuantitativos Verificados en Código |
+| :--- | :--- |
+| **Ofensiva Ligera / Pesada Rumi Maki** | Daño base `18` / `35`, velocidades `1.3×` / `1.2×`, preparación `0.26 s` / `0.46 s`, recorte de combo `0.20 s` / `0.30 s`, recuperación `0.46 s` / `0.66 s`, mezcla `0.09 s`, *buffer* `0.30 s` y reinicio `0.60 s`. |
+| **Alcance, Selección y Patada Trasera** | Alcance `2.0 m` (`attackReachAssist = 0.4 m`, `lungeStopDistance = 1.3 m`), arco `120°`, giro automático `3.5 m`, selección con stick `6.0 m` / `55°` y patada trasera `> 115°` dentro de `2.6 m`. |
+| **Defensa, Esquivas y Contraataque** | *Parry* `0.22 s`, *Duck* `0.45 s`, *Jump* `0.45 s`, *Sway L/R* `0.36 s` (`avoidCooldown = 0.38 s`, umbral stick `0.55`), ventana de contraataque `0.80 s` y postura de combate sostenida `4.5 s`. |
+| **Locomoción, Cadencia y Saltos** | Umbral de carrera `0.75` (`0.85–1.2 m/s` caminando, `0.72` mínimo al cruzar), topes de cadencia (`1.05×` correr, `1.3×` sprint/strafe, `1.4×` agachado), auto-salto desde `0.85`, salto largo (`leapMinPace = 0.7`, impulso `1.3×`, altura `1.05 m`, control aéreo `50°/s`). |
 
 ![Combate Rumi Maki e Impacto de Estructura](Assets/Art/GDD_Art/03_rumi_maki_combat.jpg)
 
