@@ -2,25 +2,25 @@
 # 🌄 AYNI: EL RETORNO DEL GUARDIÁN (`v0.3.0` ➔ `v0.18.1` + Video Pitch en `main`)
 
 > **Documento de Trazabilidad de Ingeniería y Control de Versiones**  
-> **Línea Base Auditada:** Commit `e99538d` en `main` (**`301` commits** integrados, `0` ramas externas sin fusionar)
+> **Línea Base Funcional (`v0.18.1` + Video Pitch):** `e99538d` (`301` commits) · **Consolidación Documental en `main`:** **`314` commits integrados** (`0` ramas externas sin fusionar)
 
 ---
 
 ## 📌 1. OBJETIVO DE LA AUDITORÍA
 
-El presente informe consolida la trazabilidad histórica del repositorio **AYNI: El Retorno del Guardián**, verificando commit por commit el aporte real de cada integrante del equipo entre las versiones `v0.3.0`, `v0.18.1` y la fusión del sistema de Video Pitch (`e99538d`), las ramas remotas integradas, los Pull Requests cerrados y los elementos técnicos pendientes de balanceo o etiquetado.
+El presente informe consolida la trazabilidad histórica del repositorio **AYNI: El Retorno del Guardián**, verificando commit por commit el aporte real de cada integrante del equipo entre las versiones `v0.3.0`, `v0.18.1`, la fusión del sistema de Video Pitch (`e99538d`) y la consolidación de especificación técnica verificada en código sobre la rama `main`, además de las ramas remotas integradas, Pull Requests cerrados y pendientes abiertos de balanceo o etiquetado.
 
 ---
 
-## 👥 2. DISTRIBUCIÓN VERIFICADA POR COLABORADOR (`e99538d`)
+## 👥 2. DISTRIBUCIÓN VERIFICADA POR COLABORADOR (HISTORIAL CONSOLIDADO DE `314` COMMITS)
 
-Hasta la fusión `e99538d` (`1 de diciembre de 2026`), la rama `main` acumula **`301` commits** verificados mediante `git shortlog -sn origin/main` (con `0` ramas remotas fuera de `main`), tras haberse integrado también el tramo de expansión del Nivel 1 (`170` commits entre `c9a949c..1fe766c`), las `2` tandas documentales de cierre (`20` commits `ce8b68c..c1fddeb`) y la rama `feat/video-pitch`:
+Hasta la fusión `e99538d` (`1 de diciembre de 2026`), la rama `main` reunía `301` commits; sumando los **`13` commits de consolidación técnica y documental** integrados desde `docs/documentacion-ingenieria` (`88e11ab..591ca0c` + serie de especificación verificada en código), `main` alcanza **`314` commits** verificados mediante `git shortlog -sn` (con `0` ramas remotas fuera de `main`), tras haberse integrado también el tramo de expansión del Nivel 1 (`170` commits entre `c9a949c..1fe766c`) y las `2` tandas documentales previas (`20` commits `ce8b68c..c1fddeb`):
 
-| Colaborador (`git author`) | Total en `main` (`e99538d`) | Tramo Reciente (`c9a949c` ➔ `e99538d`) | Ramas Integradas | Rol Técnico Dominante Observado |
+| Colaborador (`git author`) | Total en `main` (`314`) | Tramo Reciente (`c9a949c` ➔ actual) | Ramas Integradas | Rol Técnico Dominante Observado |
 | :--- | :---: | :---: | :--- | :--- |
 | **`Brayan09r`** | **121** | **99** *(incl. merge `e99538d`)* | `feat/feria-integracion` *(fusionada)* | Arquitectura del entorno andino, Yari Maduro 3D (`Yari_Aged_Rigged.fbx`), misiones Ayni (`K1`–`K4`), fauna 3D riggeada, `96` voces Piper, cámara bajo techo, selva quemada, `8` obstáculos, tráiler, WebGL e integración de `feat/video-pitch`. |
 | **`RagnarLoth21` / `BennJulius`** | **69** *(62 + 7)* | **31** *(28 + 1 + 2 pitch)* | `feat/video-pitch` *(fusionada en `e99538d`)* | Combate estilo *Sifu*, prólogo, mando Xbox (`AyniRumble`), `AyniInkaUI`, `v0.10.0` (turnos grupales, segundo aliento, patrullas, pumas guardianes, límites del nivel, música Suno), sondas de editor y sistema de Video Pitch con `AudioRenderer` (`Herramientas/Video/`). |
-| **`Antonnyy`** | **40** | **20** *(`ce8b68c..c1fddeb`)* | `docs/documentacion-ingenieria` | Ingeniería de documentación integral (`13` archivos `.md` actualizados/creados al cierre `v0.18.1` + pitch), matrices QA (`TC-01`–`TC-29`), catálogo/licencias (`Issue #9`), auditoría Git, glosario Quechua/ODS y eliminación de diagramas. |
+| **`Antonnyy`** | **53** | **33** *(`20` `ce8b68c..c1fddeb` + `13` cierre técnico)* | `docs/documentacion-ingenieria` *(en `main`)* | Ingeniería de documentación integral (`13` archivos `.md` actualizados/creados), matrices QA (`TC-01`–`TC-29`), especificación verificada en código (IPC `AyniAgentBridge`, `AyniWebBuild`, FNV-1a/Piper, *Karplus-Strong*, shaders URP, cámaras y contratos Niveles 2–5), catálogo/licencias (`Issue #9`), auditoría Git y fundamentación Quechua/ODS. |
 | **`JuniorEspiritu`** | **40** | **17** | `main` | Escena `Assets/MianMenu/MainMenu.unity`, paneles funcionales (`MainMenuPanels`, `MenuButtonFeedback`: audio por canal, resolución, pantalla completa y créditos animados), modelo optimizado `Puma_Tripo.fbx` y ajuste de escena/rocas. |
 | **`Jhosue2330`** | **31** | **26** | `feat/iluminacion-andina`, `feat/fauna-andina` *(ambas fusionadas)* | Iluminación ceremonial (`AyniDynamicLighting`, `AyniFireLight`, shader `AyniRayosSol.shader`), módulo de atmósfera reactiva (`Assets/Scripts/World/Atmosfera/`) y fauna andina procedural (`39` animales, `FAUNA_ANDINA.md`). |
 
@@ -44,6 +44,7 @@ Hasta la fusión `e99538d` (`1 de diciembre de 2026`), la rama `main` acumula **
 | **`v0.15.0` – `v0.16.0`** | Sin tag aún (`fe9ce59`, `556d52a`) | 21–22 nov 2026 | `Brayan09r` | `78` ➔ `88` voces sintéticas Piper (`AyniVoice` por hash FNV-1a), respuestas de Yari, *ducking* musical al `55%` y `4` quipus secretos sobre **Killa**. |
 | **`v0.17.0` – `v0.18.1`** | Sin tag aún (`31641f2`..`1fe766c`) | 22–28 nov 2026 | `Brayan09r` | Cámara bajo techo (`ThirdPersonSifuCamera`), turnos escalonados (`0.70–1.15 s`, `+0.42 s`), `11` clips de ataque, ráfagas de `4` dardos, `8` obstáculos variados, *Selva Quemada* (`450`+`75` troncos), corral de llamas (`K1`), `6` ofrendas (`96` voces) y rendición de rivales. |
 | **`feat/video-pitch`** | **Fusionada en `main` (`e99538d`)** (`6828933`, `65bd9e4`) | 24 nov / 01 dic 2026 | `RagnarLoth21` / `Brayan09r` | Grabación con `AudioRenderer` en `AyniTrailerRunner`, `6` tomas de feria y ensamblador Python [`placas_pitch.py`](Herramientas/Video/placas_pitch.py) / [`montar_pitch.py`](Herramientas/Video/montar_pitch.py) con modelo de negocio **ODS 15**. |
+| **Consolidación Técnica `docs/documentacion-ingenieria`** | **`13` commits (`88e11ab`..cierre)** | 03 dic 2026 | `Antonnyy` | Sincronización de `feat/video-pitch` + especificación cuantitativa en código (`IllaTalismanSystem`, `YariCombatController`, `AyniAgentBridge`, `AyniWebBuild`, `6` shaders URP, DSP `synth.py`/`music.py`, `generar_voces.py`, cámara, música y contratos Niveles 2–5). |
 
 ---
 
@@ -63,15 +64,15 @@ El mapeo entre subsistemas en producción (`83` scripts runtime + `41` de editor
 | **Fauna Andina Viva (`39` procedurales + 3D + Pumas)** | `World/Fauna/` (`9` scripts), `PumaTerritory`, `Puma_Tripo.fbx`, `Assets/Resources/Fauna/`, `AyniFauna3DSetup`, `AyniFaunaSetup` | [`FAUNA_ANDINA.md`](FAUNA_ANDINA.md) · [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) | `Jhosue2330` · `JuniorEspiritu` (`Puma_Tripo`) · `Brayan09r` (fauna 3D riggeada) |
 | **Audio Python, Música Suno y `96` Voces Piper** | `generar_sfx.py`, `generar_esfuerzos.py`, `generar_voces.py`, `AyniVoice`, `AyniLevelMusic`, `3` MP3 Suno | [`CATALOGO_RECURSOS_Y_LICENCIAS.md`](CATALOGO_RECURSOS_Y_LICENCIAS.md) · [`NARRATIVA_Y_CULTURA_ANDINA.md`](NARRATIVA_Y_CULTURA_ANDINA.md) | `RagnarLoth21` / `BennJulius` · `Brayan09r` (`AyniVoice`, `voces_guion.txt`, esfuerzos) |
 | **Tráiler, Video Pitch y Modelo de Negocio** | [`AyniTrailerRunner.cs`](Assets/Editor/AyniTrailerRunner.cs), [`Trailer/montaje/`](Trailer/montaje/edit.py), [`placas_pitch.py`](Herramientas/Video/placas_pitch.py), [`montar_pitch.py`](Herramientas/Video/montar_pitch.py) | [`SISTEMA_VIDEO_PITCH_Y_TRAILER.md`](SISTEMA_VIDEO_PITCH_Y_TRAILER.md) | `Brayan09r` (`AyniTrailer` + merge `e99538d`) · `RagnarLoth21` (`AudioRenderer`, scripts pitch) |
-| **Documentación Integral, QA y Licencias** | `9` documentos maestros/técnicos + `2` informes de auditoría y pitch | [`DOCUMENTACION_INTEGRAL_AYNI.md`](DOCUMENTACION_INTEGRAL_AYNI.md) · [`README.md`](README.md) | `Antonnyy` |
+| **Documentación Integral, QA, IPC/WebGL y Licencias** | `9` documentos maestros/técnicos + `2` informes de auditoría y pitch (especificación en código C#/Python/HLSL) | [`DOCUMENTACION_INTEGRAL_AYNI.md`](DOCUMENTACION_INTEGRAL_AYNI.md) · [`README.md`](README.md) · [`ARQUITECTURA_TECNICA.md`](ARQUITECTURA_TECNICA.md) | `Antonnyy` |
 
 ---
 
 ## 📋 5. BRECHAS DETECTADAS Y PENDIENTES DE CIERRE DEL REPOSITORIO
 
-Al cruzar `origin/main` (`e99538d`), las ramas remotas y [`MISIONES_Y_RECOMPENSAS_NIVEL_1.md`](MISIONES_Y_RECOMPENSAS_NIVEL_1.md#L222-L229), quedan registrados el estado de cierre y los puntos de continuidad técnica:
+Al cruzar `main` (`314` commits integrados desde `e99538d` + consolidación documental), las ramas remotas y [`MISIONES_Y_RECOMPENSAS_NIVEL_1.md`](MISIONES_Y_RECOMPENSAS_NIVEL_1.md#L222-L229), quedan registrados el estado de cierre y los puntos de continuidad técnica:
 
-1. **Integración de `feat/video-pitch` (`6828933` y `65bd9e4`):** **Completada en `main` mediante `e99538d` (`Brayan09r`, `1 de diciembre de 2026`).** Al regenerar la placa `70_tecnologia` en futuras ediciones de feria, conviene actualizar sus cifras históricas (`v0.10.0` / `170+` commits) a `v0.18.1` (`301+` commits).
+1. **Integración de `feat/video-pitch` (`6828933` y `65bd9e4`):** **Completada en `main` mediante `e99538d` (`Brayan09r`, `1 de diciembre de 2026`).** Al regenerar la placa `70_tecnologia` en futuras ediciones de feria, conviene actualizar sus cifras históricas (`v0.10.0` / `170+` commits) a `v0.18.1` (`314` commits en `main`).
 2. **Etiquetado Git pendiente (`v0.11.0` a `v0.18.1`):** Conforme a [`CHANGELOG.md`](CHANGELOG.md#L9), los tags formales en Git llegan hasta `v0.10.0`; conviene emitir los tags anotados correspondientes al cierre de las versiones `v0.11.0`–`v0.18.1` (y futuras `v0.19.0+`) en `main`.
 3. **Balance y cierre jugable abierto en Nivel 1 (`MISIONES_Y_RECOMPENSAS_NIVEL_1.md` §11):**
    - **Casa de las tejedoras (`AyniWeaversFire`):** Evaluar en prueba manual el límite de `55 s` frente a la oleada de Saqueadores, pausando el progreso de `V` / `LT` al recibir impacto en lugar de recortar el avance al `50%`.
@@ -80,5 +81,5 @@ Al cruzar `origin/main` (`e99538d`), las ramas remotas y [`MISIONES_Y_RECOMPENSA
 4. **Higiene de ramas integradas y licencias comerciales:** Existen `15` ramas `feat/*` y `fix/*` históricas ya fusionadas en `main` (incluida `feat/video-pitch`) sin trabajo adicional pendiente, listas para archivarse; asimismo, antes de distribución en Steam/itch.io deben regularizarse las pistas musicales gratuitas de Suno, la procedencia de `Llama.obj`, el crédito **CC BY 4.0** de *Multilingual LibriSpeech* en pantalla de créditos y las tipografías multiplataforma de `placas_pitch.py`.
 
 ---
-*Auditoría de Contribuciones y Trazabilidad Git — Proyecto Ayni: El Retorno del Guardián (`v0.18.1` · `e99538d`).*
+*Auditoría de Contribuciones y Trazabilidad Git — Proyecto Ayni: El Retorno del Guardián (`v0.18.1` · `main` consolidado `314` commits).*
 
