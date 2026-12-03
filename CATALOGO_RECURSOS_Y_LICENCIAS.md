@@ -29,6 +29,17 @@ El repositorio de **AYNI: El Retorno del Guardián** documenta el origen técnic
 | **Arquitectura Inca, Misiones y Vegetación** | Procedural en Escena / Runtime | 4 Kanchas + Camino | Producción propia ([`AyniVillageBuilder.cs`](Assets/Editor/AyniVillageBuilder.cs), [`AyniReforestation.cs`](Assets/Scripts/Story/AyniReforestation.cs) y props de kanchas/ofrendas) |
 | **Infografías y Arte Conceptual (`.jpg`/`.png`)** | `Assets/Art/GDD_Art/`, `Controls_Art/`, `ConceptArt/` | 31 | Ilustraciones conceptuales propias asistidas por IA para GDD (`12`), controles (`6`) y láminas A-pose de rivales y jefes (`13`) |
 
+### 1.1. Propiedades Expuestas en los 6 Shaders URP (`Assets/Shaders/`)
+
+| Shader URP | Ruta | Propiedades y Valores Base Verificados (`Properties`) |
+| :--- | :--- | :--- |
+| **`Ayni/Terreno Andino`** | [`AyniTerrenoAndino.shader`](Assets/Shaders/AyniTerrenoAndino.shader) | Máscaras `_MaskRock`, `_MaskGrass`, `_MaskPaths`, `_AyniControl` (`R/G/B`), `_AyniControl2` (`R` andenes); repeticiones (`250`/`90`/`30`/`50`), `_GroundBias = 0.115`, roca triplanar (`_RockWorldScale = 9`, `_SlopeStart = 0.30`, `_SlopeEnd = 0.44`, `_StrataStrength = 0.28`, `_StrataScale = 1.3`), calzada y andenes (`_Paved = 1`, `_PaveSize = 1.15` sobrescrito a `0.6`, `_WallRow = 0.7`, `_WallStone = 0.95`), `_Metallic = 0.12`, `_Smoothness = 0.32`. |
+| **`Ayni/Muro Inca`** | [`AyniMuroInca.shader`](Assets/Shaders/AyniMuroInca.shader) | `_StoneColor`, `_StoneColorB`, `_MortarColor`, `_MossColor`; dimensiones reales `_StoneLength = 0.42`, `_StoneHeight = 0.26`, `_Joint = 0.075`, `_Fine` (`0` pirca / `1` sillería), `_Bulge = 0.75`, `_Moss = 0.35`, `_Smoothness = 0.08`, `_Solid` (`0`/`1` dinteles). |
+| **`Ayni/Rayos de Sol`** | [`AyniRayosSol.shader`](Assets/Shaders/AyniRayosSol.shader) | `_Color`, `_Intensity = 0.42`, `_RayScale = 6.5`, `_Speed = 0.35`, `_SoftDistance = 4.0`, `_EdgeFade = 0.25`, `_Seed`. |
+| **`Ayni/Agua Quebrada`** | [`AyniAguaQuebrada.shader`](Assets/Shaders/AyniAguaQuebrada.shader) | `_DeepColor`, `_ShallowColor`, `_SkyColor`, `_Alpha = 0.86`, `_WaveScale = 1.6`, `_WaveStrength = 0.18`, `_FlowSpeed = 0.6`, `_FlowDir = (0.2, -1)`, `_SunGloss = 180`. |
+| **`Ayni/Niebla`** | [`AyniNiebla.shader`](Assets/Shaders/AyniNiebla.shader) | `_Color`, `_Density = 0.55`, `_Scale = 38`, `_Speed = 0.6`, `_SoftDistance = 5`, `_Seed`. |
+| **`Ayni/Montanas Lejanas`** | [`AyniMontanasLejanas.shader`](Assets/Shaders/AyniMontanasLejanas.shader) | `_RockColor`, `_RockColor2`, `_SnowColor`, `_HazeLow = 0.86`, `_HazeHigh = 0.30`, `_HazeHeight = 380`, `_HazeColor`, `_HazeFogMix = 0.45`. |
+
 ---
 
 ## 🧍 2. CATÁLOGO DE MODELOS 3D, PREFABS DE PERSONAJES Y FAUNA
@@ -92,6 +103,18 @@ El repositorio aloja **59 archivos en `Assets/Resources/AyniAudio/`** y **96 lí
 | **Gritos de Esfuerzo y Dolor** | `esfuerzo_yari_1..4.wav`, `dolor_yari_1..3.wav`, `dolor_rival_1..4.wav` | [`generar_esfuerzos.py`](Herramientas/Audio/generar_esfuerzos.py) | Síntesis formántica propia; desactivados por defecto (`GruntsEnabled = false`) |
 | **Música del Nivel 1** | `musica_nivel1_exploracion.mp3`, `musica_nivel1_combate.mp3`, `musica_amaru.mp3` | `AyniLevelMusic.cs` / [`analizar_musica.py`](Herramientas/Audio/analizar_musica.py) | **Suno** (plan gratuito de Benn Julius — uso académico no comercial) |
 | **Voces de Subtítulos** | `Assets/Resources/AyniVoces/v_<hash>.ogg` (`96` clips) | `AyniVoice.cs` / [`generar_voces.py`](Herramientas/Audio/generar_voces.py) | **Piper TTS** (MIT): `es-carlfm-x-low` (**Dominio Público**) y `es-mls_10246-low` (**CC BY 4.0** acreditado en créditos/docs) |
+
+### 4.1. Perfiles Acústicos de Síntesis Piper (`generar_voces.py`)
+
+El generador [`generar_voces.py`](Herramientas/Audio/generar_voces.py) recorta silencios largos a `PAUSA_MAX = 0.28 s`, limita la aceleración máxima a `ACELERAR_MAX = 1.3` y aplica `clave()` (FNV-1a idéntica a `AyniVoice.Key`) sobre cinco perfiles en `PERSONAJES`:
+
+| Personaje (`PERSONAJES`) | Modelo Piper (`v0.0.2`) | `ritmo` / `ruido_w` / `tono` / `vol` | Cadena de Filtros `ffmpeg` |
+| :--- | :--- | :---: | :--- |
+| **`NARRADORA`** | `es-carlfm-x-low` | `1.02` / `0.5` / `1.0` / `1.0` | `lowpass=f=6500,aecho=0.85:0.5:50\|100:0.16\|0.09` |
+| **`AMARU`** | `es-carlfm-x-low` | `1.08` / `0.6` / `0.86` / `1.15` | `bass=g=4:f=140,aecho=0.8:0.55:70\|140:0.2\|0.12` |
+| **`CAPITAN`** | `es-carlfm-x-low` | `1.0` / `0.6` / `0.94` / `1.05` | `bass=g=2:f=160` |
+| **`YARI`** | `es-carlfm-x-low` | `0.95` / `0.6` / `1.07` / `1.05` | *(sin filtro adicional)* |
+| **`TEJEDORA`** | `es-mls_10246-low` | `0.6` / `0.25` / `1.06` / `1.0` | *(sin filtro adicional)* |
 
 ---
 
