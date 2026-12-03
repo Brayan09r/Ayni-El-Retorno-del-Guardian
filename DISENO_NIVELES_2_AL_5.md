@@ -131,6 +131,11 @@ Todo nuevo *suyu* construido en Unity 6 sobre la arquitectura vigente sigue esta
 7. **Sondas QA Automatizadas:** Verificar movimiento sin patinaje (`AyniLocomotionProbe`), misiones (`AyniObjectivesProbe`), envejecimiento 3D (`TestAgingSwap`) y fauna (`AyniFaunaProbe`).
 8. **Empaquetado WebGL y Tráiler:** Validar memoria comprimida con [`AyniWebBuild`](Assets/Editor/AyniWebBuild.cs) y registrar tomas representativas mediante `AyniTrailerRunner` (incluyendo captura sonora por `AudioRenderer`).
 
+### 7.3. Contratos Reutilizables en Runtime para Niveles 2 al 5
+- **Salas y refuerzos ([`AyniEncounterSite.cs`](Assets/Scripts/World/AyniEncounterSite.cs)):** en `Awake()` clona una plantilla oculta (`*_Plantilla`) para generar patrullas y refuerzos en caliente vía `CreateRival(position, rotation, name)`, otorga `SecondWinds = 1` desde el final de `rivals`, calcula refuerzos por defecto según `Order` (`1, 2, 2, 3` cuando `reinforcements = -1`) y expone `All`, `OnPlayerEntered` y `OnCleared`.
+- **Cinematografía de Fase 2 ([`AyniBossPhaseDirector.cs`](Assets/Scripts/Story/AyniBossPhaseDirector.cs)):** se suscribe a `EnemyController.OnPhaseTransitionStarted` / `OnPhaseStarted`, bloquea entrada (`AyniGameState.CinematicPlaying` / `LockInput()`), posiciona a Yari en guardia a `4.5 m` (`HoldForCinematic`), ejecuta cámara lenta (`timeScale = 0.4` durante `1.1 s`), orbita sobre el jefe y dispara `juicio`, `postura_rota` y `titulo_golpe` tras `1.3 s` con el rótulo `"SEGUNDA FASE"` (`"<Jefe> · Desatado"`).
+- **Plantilla de reciprocidad ([`AyniPathRewards.cs`](Assets/Scripts/World/AyniPathRewards.cs)):** encapsula los `8` estados de camino (`Quipu`, `AmaruWarned`, `Chumpi`, `WeaversLost`, `CaptainSpared`, `CaptainSlain`, `ApuBlessing`, `ApuRejected`, más `ChampiDamageBonus = 1.2f`) con reinicio automático vía `SubsystemRegistration` y notificación reactiva `OnChanged`.
+
 ---
 *Documento de Diseño de Niveles y Expansión — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
 
