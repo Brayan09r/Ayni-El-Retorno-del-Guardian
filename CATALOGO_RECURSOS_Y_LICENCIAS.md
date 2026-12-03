@@ -106,13 +106,13 @@ El repositorio aloja **59 archivos en `Assets/Resources/AyniAudio/`** y **96 lí
 
 ---
 
-## 🎬 6. ACTIVOS DE TRÁILER, VIDEO PITCH Y POSTPRODUCCIÓN (`Trailer/` y `feat/video-pitch`)
+## 🎬 6. ACTIVOS DE TRÁILER, VIDEO PITCH Y POSTPRODUCCIÓN (`Trailer/` y `Herramientas/Video/`)
 
 | Recurso / Módulo | Ruta en el Repositorio | Tecnología y Dependencias | Origen y Licencia |
 | :--- | :--- | :--- | :--- |
 | **Tráiler Montado del Nivel 1** | [`Trailer/Ayni_Trailer_Nivel1.mp4`](Trailer/Ayni_Trailer_Nivel1.mp4) | Video MP4 generado por código (`30 fps`, `1920×1080`) con paneles C# (`edit.py`) y pista andina sintetizada (`67.8 s`, `100 BPM`) | Producción propia del equipo |
 | **Suite Python del Tráiler** | [`edit.py`](Trailer/montaje/edit.py), [`gfx.py`](Trailer/montaje/gfx.py), [`music.py`](Trailer/montaje/music.py), [`synth.py`](Trailer/montaje/synth.py) | `numpy`, `scipy`, `Pillow`, `opencv-python`, `pygments` y fuentes libres `Lora` (`OFL`), `Inter` (`OFL`) y `DejaVuSansMono` | Producción propia del equipo sobre librerías/fuentes libres |
-| **Generador de Video Pitch de Feria** | `Herramientas/Video/placas_pitch.py`, `montar_pitch.py` *(rama `origin/feat/video-pitch`)* | Compositor `ffmpeg` + `ffprobe` + `Pillow` (`AudioRenderer` en [`AyniTrailerRunner.cs`](Assets/Editor/AyniTrailerRunner.cs)); emplea fuentes de sistema Windows (`Corbel`/`Cambria` en script local) | Producción propia (`6828933`, `65bd9e4`); migrar tipografía de placas a `JosefinSans`/`Lora` (`OFL`) para compilación multiplataforma |
+| **Generador de Video Pitch de Feria** | [`placas_pitch.py`](Herramientas/Video/placas_pitch.py), [`montar_pitch.py`](Herramientas/Video/montar_pitch.py) *(integrados en `main` vía `e99538d`)* | Compositor `ffmpeg` + `ffprobe` + `Pillow` (`AudioRenderer` en [`AyniTrailerRunner.cs`](Assets/Editor/AyniTrailerRunner.cs)); emplea fuentes de sistema Windows (`Corbel`/`Cambria` en script local) | Producción propia (`6828933`, `65bd9e4`, fusionados en `e99538d`); migrar tipografía de placas a `JosefinSans`/`Lora` (`OFL`) para compilación multiplataforma |
 
 ---
 
@@ -122,4 +122,4 @@ El repositorio aloja **59 archivos en `Assets/Resources/AyniAudio/`** y **96 lí
 2. **Niveles 2 al 5 (Producción 3D futura):** Generar e integrar los modelos riggeados de los jefes restantes (*Túpac*, *Apo Rumi* y *Mama Churi*) tomando como plantilla el flujo validado de [`AyniAmaruSetup.cs`](Assets/Editor/AyniAmaruSetup.cs) y [`AyniYariAgedSetup.cs`](Assets/Editor/AyniYariAgedSetup.cs).
 
 ---
-*Catálogo de Recursos Multimedia y Auditoría de Licencias — Proyecto Ayni: El Retorno del Guardián (`v0.18.1` + `feat/video-pitch`).*
+*Catálogo de Recursos Multimedia y Auditoría de Licencias — Proyecto Ayni: El Retorno del Guardián (`v0.18.1`).*
