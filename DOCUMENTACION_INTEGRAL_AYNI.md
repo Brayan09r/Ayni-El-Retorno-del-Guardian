@@ -133,10 +133,14 @@ La arquitectura de software de **AYNI: El Retorno del Guardián (`v0.18.1`)** se
 | **`World/Atmosfera` / `World/Fauna`** | `5 + 9` | `AyniAtmosphereRuntime`, `AyniClimateBlend`, `AyniClimateGrade`, `AyniCloudShadows`, `AyniLightMotes`; `AyniFaunaPrimitives`, `AyniCondorModel`, `AyniCondorWings`, `AyniCondorFlight`, `AyniCamelidModel`, `AyniGrazingAnimal`, `AyniCritterModel`, `AyniVizcacha`, `AyniStaticLlamaSwap`. |
 
 ### 4.4. Pipeline de 6 Shaders HLSL en Universal Render Pipeline (URP)
-1. **`AyniTerrenoAndino.shader`:** Mapeo *Triplanar* en paredes verticales, losas procedurales del Qhapaq Ñan calibradas a `0.60 m` y sillería en andenes agrícolas.
-2. **`AyniMuroInca.shader`:** Tres estilos de mampostería en metros reales (*Pirca rústica*, *Sillería imperial* y *Piedra monolítica*).
-3. **`AyniRayosSol.shader`:** Haces solares volumétricos con fundido suave por profundidad (`SampleSceneDepth`).
-4. **`AyniAguaQuebrada.shader` · `AyniNiebla.shader` · `AyniMontanasLejanas.shader`:** Río de quebrada animado, niebla volumétrica por profundidad y cordillera nevada perimetral.
+1. **[`AyniTerrenoAndino.shader`](Assets/Shaders/AyniTerrenoAndino.shader):** Mapeo *Triplanar* en paredes verticales (`_RockWorldScale = 9`, `_SlopeStart = 0.30`, `_SlopeEnd = 0.44`), losas procedurales del Qhapaq Ñan calibradas a `0.60 m` (`SetPaveSize`) y sillería en andenes agrícolas mediante `_AyniControl` y `_AyniControl2`.
+2. **[`AyniMuroInca.shader`](Assets/Shaders/AyniMuroInca.shader):** Mampostería parametrizada en metros reales (`_StoneLength = 0.42`, `_StoneHeight = 0.26`, `_Joint = 0.075`) con modos *Pirca* (`_Fine = 0`), *Sillería imperial* (`_Fine = 1`) y bloque único (`_Solid = 1`).
+3. **[`AyniRayosSol.shader`](Assets/Shaders/AyniRayosSol.shader):** Haces solares volumétricos (`_Intensity = 0.42`, `_RayScale = 6.5`) con fundido suave por profundidad (`SampleSceneDepth`, `_SoftDistance = 4.0`).
+4. **[`AyniAguaQuebrada.shader`](Assets/Shaders/AyniAguaQuebrada.shader) · [`AyniNiebla.shader`](Assets/Shaders/AyniNiebla.shader) · [`AyniMontanasLejanas.shader`](Assets/Shaders/AyniMontanasLejanas.shader):** Río de quebrada animado (`_Alpha = 0.86`, `_SunGloss = 180`), niebla volumétrica por profundidad (`_Scale = 38`, `_SoftDistance = 5`) y cordillera nevada perimetral con bruma atmosférica por altura (`_HazeHeight = 380`).
+
+### 4.5. Puente de Agentes (`AyniAgentBridge`), Empaquetado WebGL y Pipeline Audio/Voz
+- **Automatización en Editor ([`AyniAgentBridge.cs`](Assets/Editor/AyniAgentBridge.cs) y [`AyniWebBuild.cs`](Assets/Editor/AyniWebBuild.cs)):** Canal IPC por archivos en `UserSettings/AyniAgent/` (`cmd.txt`, `log.txt`, `pending.txt`) con sondeo cada `0.25 s`, reporte de hasta `25` errores `[COMPILE ERROR]`, ejecución de `9` comandos y compilación WebGL a `Builds/Web/AyniNivel1` con compresión `Gzip` (`decompressionFallback = true`), resolución `1280×720` y reducción de texturas exclusiva para WebGL (`1024 px` personajes / `2048 px` entorno).
+- **Audio, Voces y Síntesis Offline ([`AyniVoice.cs`](Assets/Scripts/Core/AyniVoice.cs), [`AyniLevelMusic.cs`](Assets/Scripts/Story/AyniLevelMusic.cs) y [`Trailer/montaje/synth.py`](Trailer/montaje/synth.py)):** Doble hash FNV-1a (`2166136261u` / `16777619u`) compartido entre Unity y [`generar_voces.py`](Herramientas/Audio/generar_voces.py) (`PAUSA_MAX = 0.28 s`), atenuación musical a `0.55`, música reactiva sin fundidos cruzados (`combatRadius = 18 m`, `calmDelay = 3 s`, `breath = 2.5 s`) y síntesis física *Karplus-Strong* + aerófonos andinos a `44100 Hz` para el tráiler.
 
 ---
 
