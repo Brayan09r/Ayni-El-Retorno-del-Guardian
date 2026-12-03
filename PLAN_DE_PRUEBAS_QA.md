@@ -16,9 +16,10 @@ El presente documento establece el protocolo de aseguramiento de calidad (QA), l
 
 ### 2.1. Curva de Envejecimiento, Protección y Rejuvenecimiento de la "Illa" ([`IllaTalismanSystem.cs`](Assets/Scripts/Core/IllaTalismanSystem.cs) y [`AyniAgingSystem.cs`](Assets/Scripts/Player/AyniAgingSystem.cs))
 
-El personaje principal (**Yari**) inicia la partida con **20 años** y una edad límite de **75 años**. Cada derrota incrementa `deathCounter++` y suma `CurrentAge += deathCounter` años (animados con golpes de tambor en [`AyniDeathAging`](Assets/Scripts/UI/AyniDeathAging.cs) durante `2.9 s`), salvo que conserve protección del Apu (`ProtectedFalls > 0`, obtenida en la **Apacheta**, donde la Illa resucita sin sumar años ni aumentar `deathCounter`). Adicionalmente:
+El personaje principal (**Yari**) inicia la partida con **20 años** (`startingAge = 20`) y una edad límite de **75 años** (`maxAge = 75`). Cada derrota incrementa `deathCounter++` y suma `CurrentAge += deathCounter` años (`reviveDelay = 2.2 s` en `YariCombatController`, animados con golpes de tambor en [`AyniDeathAging`](Assets/Scripts/UI/AyniDeathAging.cs) durante `2.9 s` y seguidos de `1.5 s` de `reviveInvulnerability`), salvo que conserve protección del Apu (`ProtectedFalls > 0`, obtenida mediante `GrantFallProtection()` en la **Apacheta**, donde la Illa resucita sin sumar años ni aumentar `deathCounter`). Adicionalmente:
+- **Predicción de caída (`AgeAfterNextFall`):** `ProtectedFalls > 0 ? CurrentAge : CurrentAge + deathCounter + 1`.
 - **Envejecimiento Visual 3D (`AyniAgingSystem`):** Al superar los **35 años** (`age > 35`), Yari cambia automáticamente de `Visual_Yari_3D` a `Visual_Yari_Aged_3D` (`Yari_Aged_Rigged.fbx`, +10 años de desgaste visual).
-- **Rejuvenecimiento (`Rejuvenate`) y Purificación:** Perdonar mediante **Juicio Ayni** invoca `DecreaseDeathCounter()`; liberar a las vicuñas de `K4` devuelve **2 años** (`CurrentAge` nunca baja de 20) y cada **3 ofrendas** consagradas a la Pachamama devuelven **1 año** adicional.
+- **Rejuvenecimiento (`Rejuvenate`) y Purificación:** Perdonar mediante **Juicio Ayni** invoca `DecreaseDeathCounter()`; liberar a las vicuñas de `K4` devuelve **2 años** (`CurrentAge` queda acotado en `Mathf.Max(20, CurrentAge - years)`) y cada **3 ofrendas** (`EveryForYear = 3`) consagradas a la Pachamama devuelven **1 año** adicional.
 
 | Etapa Vital (`AgeStage`) | Rango de Edad | Modelo 3D Activo (`AyniAgingSystem`) | Multiplicador de Daño | Multiplicador de Velocidad | Multiplicador de Salud Máxima | Salud Efectiva (Base 100 HP) | Velocidad Carrera (Base 3.6 m/s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -47,9 +48,9 @@ El personaje principal (**Yari**) inicia la partida con **20 años** y una edad 
 
 | Parámetro Técnico | Valor en Código | Comportamiento y Regla de Negocio |
 | :--- | :---: | :--- |
-| **Daño Base Ataque Ligero** | `18.0` HP | Cadena rápida de hasta 4 golpes (`lightStrikeSpeed = 1.3×`). |
-| **Daño Base Ataque Pesado** | `35.0` HP | Golpes de ruptura (codazo, uppercut, cabezazo, patada frontal, empujón a `1.2×`). |
-| **Cancelación de Cola de Golpe** | Post-impacto | Al terminar la ventana de impacto, pulsar Guardia o mover el stick cancela la cola de recuperación del clip. |
+| **Daño Base Ataque Ligero / Pesado** | `18.0 HP` / `35.0 HP` | Cadencia `lightStrikeSpeed = 1.3×` (`lightWindup = 0.26 s`, `followThrough = 0.20 s`, `recover = 0.46 s`) y pesado `1.2×` (`heavyWindup = 0.46 s`, `followThrough = 0.30 s`, `recover = 0.66 s`). |
+| **Memoria, Reinicio y Alcance Marcial** | `0.30 s` / `0.60 s` / `120°` | `inputBufferTime = 0.30 s`, `comboResetTime = 0.60 s`, `attackRange = 2.0 m`, arco `120°`, auto-encare `autoFaceRange = 3.5 m`, tope de paso `lungeStopDistance = 1.3 m` y asistencia `attackReachAssist = 0.4 m`. |
+| **Cancelación de Cola de Golpe** | Post-impacto | Al terminar la ventana `followThrough` tras el impacto, pulsar Guardia o mover el stick cancela la recuperación restante del clip (`attackBlendTime = 0.09 s`). |
 | **Ventana de Desvío (*Parry*)** | `0.22 s` | Si se activa Guardia dentro de `0.22 s` antes del golpe, anula el daño e inflige `35` de postura al rival. |
 | **Ventana Esquiva (*Duck / Jump*)** | `0.45 s` | Invulnerabilidad en el sitio ante ataques altos (`Duck`) o barridos bajos (`Jump` / trampas de lazo). |
 | **Ventana Balanceo (*Sway L/R*)** | `0.36 s` | Invulnerabilidad lateral ante cualquier ataque (incluidos dardos de cerbatana). |
